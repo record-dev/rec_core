@@ -1,27 +1,27 @@
 
----@class REC_Core.Shared.Enum
+---@class RecCore.Shared.Enum
 local enum = {}
 
----@enum REC_Core.Shared.Enum.GroupTypes
+---@enum RecCore.Shared.Enum.GroupTypes
 enum.groupTypes = {
     job = "job",
     gang = "gang",
 }
 
----@enum REC_Core.Shared.Enum.Genders
+---@enum RecCore.Shared.Enum.Genders
 enum.genders = {
     male = "male",
     female = "female",
 }
 
----@enum REC_Core.Shared.Enum.MoneyActions
+---@enum RecCore.Shared.Enum.MoneyActions
 enum.moneyActions = {
     add = "add",
     remove = "remove",
     set = "set",
 }
 
----@enum REC_Core.Shared.Enum.UnloadReasons
+---@enum RecCore.Shared.Enum.UnloadReasons
 enum.unloadReasons = {
     dropped = "dropped",
     logout = "logout",
@@ -29,7 +29,7 @@ enum.unloadReasons = {
     stop = "stop",
 }
 
----@enum REC_Core.Shared.Enum.Errors
+---@enum RecCore.Shared.Enum.Errors
 enum.errors = {
     notActive = "notActive",
     databaseNotReady = "databaseNotReady",

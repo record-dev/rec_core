@@ -1,21 +1,21 @@
 
----@type REC_Core.Shared.Config
-local shCfg = require "@REC_Core.config.sh_config"
+---@type RecCore.Shared.Config
+local shCfg = require "@rec_core.config.sh_config"
 local spawnCfg, menuCfg = shCfg.spawn, shCfg.characterMenu
 
----@type REC_Core.Client.Utils
-local utils = require "@REC_Core.client.cl_utils"
+---@type RecCore.Client.Utils
+local utils = require "@rec_core.client.cl_utils"
 
----@type REC_Core.Client.Handler
-local handler = require "@REC_Core.handler.cl_handler"
+---@type RecCore.Client.Handler
+local handler = require "@rec_core.handler.cl_handler"
 
 ---[[
 ---     Parking the player during the menu, and putting them into the world after
 ---]]
----@class REC_Core.Client.Modules.Spawn
+---@class RecCore.Client.Modules.Spawn
 local spawn = {
 
-    ---@type REC_Core.Client.Modules.Spawn.Info
+    ---@type RecCore.Client.Modules.Spawn.Info
     info = {
         camera = nil,
         isPrepared = false,
@@ -161,7 +161,7 @@ end
 ---[[
 ---     Put the character into the world
 ---]]
----@param character REC_Core.Shared.Character
+---@param character RecCore.Shared.Character
 ---@param position vector4
 function spawn:spawn(character, position)
     local info = self.info
@@ -227,6 +227,6 @@ end
 
 return spawn
 
----@class REC_Core.Client.Modules.Spawn.Info
+---@class RecCore.Client.Modules.Spawn.Info
 ---@field camera integer|nil
 ---@field isPrepared boolean whether the player is parked for the menu

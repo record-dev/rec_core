@@ -1,14 +1,14 @@
 
----@type REC_Core.Shared.Config
-local shCfg = require "@REC_Core.config.sh_config"
+---@type RecCore.Shared.Config
+local shCfg = require "@rec_core.config.sh_config"
 
----@type REC_Core.Locales
-local locales = require ("@REC_Core.locales.".. shCfg.language)
+---@type RecCore.Locales
+local locales = require ("@rec_core.locales.".. shCfg.language)
 
----@type REC_Core.Client.Bridge
-local bridge = require "@REC_Core.client.cl_bridge"
+---@type RecCore.Client.Bridge
+local bridge = require "@rec_core.client.cl_bridge"
 
----@class REC_Core.Client.Utils
+---@class RecCore.Client.Utils
 local utils = {}
 
 ---[[
@@ -20,7 +20,7 @@ local utils = {}
 ---@param duration? integer
 function utils:notify(notifyType, title, description, duration)
 
-    ---@type REC_Core.Client.Main.Notify.Payload
+    ---@type RecCore.Client.Main.Notify.Payload
     local payload = {
         type = notifyType,
         title = title,

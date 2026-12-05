@@ -1,17 +1,17 @@
 
----@type REC_Core.Shared.Config, REC_Core.Server.Config
-local shCfg, svCfg = require "@REC_Core.config.sh_config", require "@REC_Core.config.sv_config"
+---@type RecCore.Shared.Config, RecCore.Server.Config
+local shCfg, svCfg = require "@rec_core.config.sh_config", require "@rec_core.config.sv_config"
 
----@type REC_Core.Shared.Events
-local events = require "@REC_Core.shared.sh_event"
+---@type RecCore.Shared.Events
+local events = require "@rec_core.shared.sh_event"
 
----@type REC_Core.Locales
-local locales = require ("@REC_Core.locales.".. shCfg.language)
+---@type RecCore.Locales
+local locales = require ("@rec_core.locales.".. shCfg.language)
 
 ---@type string
 local resourceName = GetCurrentResourceName()
 
----@class REC_Core.Server.Utils
+---@class RecCore.Server.Utils
 local utils = {}
 
 ---[[
@@ -24,7 +24,7 @@ local utils = {}
 ---@param duration? integer
 function utils:notify(playerId, notifyType, title, description, duration)
 
-    ---@type REC_Core.Client.Main.Notify.Payload
+    ---@type RecCore.Client.Main.Notify.Payload
     local payload = {
         type = notifyType,
         title = title,
@@ -176,7 +176,7 @@ end
 ---     Where the player's ped is right now
 ---]]
 ---@param playerId integer|nil
----@return REC_Core.Shared.Position|nil
+---@return RecCore.Shared.Position|nil
 function utils:getPlayerPosition(playerId)
 
     if playerId == nil then
@@ -194,7 +194,7 @@ function utils:getPlayerPosition(playerId)
 
     local coords = GetEntityCoords(ped)
 
-    ---@type REC_Core.Shared.Position
+    ---@type RecCore.Shared.Position
     return {
         x = coords.x,
         y = coords.y,

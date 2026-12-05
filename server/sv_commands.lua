@@ -1,35 +1,35 @@
 
----@type REC_Core.Shared.Config, REC_Core.Server.Config
-local shCfg, svCfg = require "@REC_Core.config.sh_config", require "@REC_Core.config.sv_config"
+---@type RecCore.Shared.Config, RecCore.Server.Config
+local shCfg, svCfg = require "@rec_core.config.sh_config", require "@rec_core.config.sv_config"
 local commandsCfg = svCfg.commands
 
----@type REC_Core.Shared.Enum
-local shEnums = require "@REC_Core.shared.sh_enum"
+---@type RecCore.Shared.Enum
+local shEnums = require "@rec_core.shared.sh_enum"
 local groupTypes = shEnums.groupTypes
 
----@type REC_Core.Shared.Functions
-local functions = require "@REC_Core.shared.sh_functions"
+---@type RecCore.Shared.Functions
+local functions = require "@rec_core.shared.sh_functions"
 
----@type REC_Core.Locales
-local locales = require ("@REC_Core.locales.".. shCfg.language)
+---@type RecCore.Locales
+local locales = require ("@rec_core.locales.".. shCfg.language)
 
----@type REC_Core.Server.Bridge
-local bridge = require "@REC_Core.server.sv_bridge"
+---@type RecCore.Server.Bridge
+local bridge = require "@rec_core.server.sv_bridge"
 
----@type REC_Core.Server.Utils
-local utils = require "@REC_Core.server.sv_utils"
+---@type RecCore.Server.Utils
+local utils = require "@rec_core.server.sv_utils"
 
----@type REC_Core.Server.Manager.ServerManager
-local serverManager = require "@REC_Core.server.manager.sv_serverManager"
+---@type RecCore.Server.Manager.ServerManager
+local serverManager = require "@rec_core.server.manager.sv_serverManager"
 
----@type REC_Core.Server.Modules.Players
-local players = require "@REC_Core.server.modules.sv_players"
+---@type RecCore.Server.Modules.Players
+local players = require "@rec_core.server.modules.sv_players"
 
----@type REC_Core.Server.Modules.Money
-local money = require "@REC_Core.server.modules.sv_money"
+---@type RecCore.Server.Modules.Money
+local money = require "@rec_core.server.modules.sv_money"
 
----@type REC_Core.Server.Modules.Groups
-local groups = require "@REC_Core.server.modules.sv_groups"
+---@type RecCore.Server.Modules.Groups
+local groups = require "@rec_core.server.modules.sv_groups"
 
 if commandsCfg.enabled == false then
     return
@@ -154,7 +154,7 @@ end)
 ---]]
 ---@param src integer
 ---@param args table<string, any>
----@param action REC_Core.Shared.Enum.MoneyActions
+---@param action RecCore.Shared.Enum.MoneyActions
 local function moneyCommand(src, args, action)
 
     local name = characterName(args.target)
@@ -214,7 +214,7 @@ local function moneyCommand(src, args, action)
     utils:reply(src, "success", (locales.command.moneySet):format(args.account, name, formatted))
 end
 
----@type REC_Core.Server.Bridge.CommandParam[]
+---@type RecCore.Server.Bridge.CommandParam[]
 local moneyParams = {
     { name = "target", type = "playerId", help = "server id", },
     { name = "account", type = "string", help = "account name, e.g. cash / bank", },

@@ -1,21 +1,21 @@
 
----@type REC_Core.Shared.Config, REC_Core.Server.Config
-local shCfg, svCfg = require "@REC_Core.config.sh_config", require "@REC_Core.config.sv_config"
+---@type RecCore.Shared.Config, RecCore.Server.Config
+local shCfg, svCfg = require "@rec_core.config.sh_config", require "@rec_core.config.sv_config"
 
----@type REC_Core.Server.Utils
-local utils = require "@REC_Core.server.sv_utils"
+---@type RecCore.Server.Utils
+local utils = require "@rec_core.server.sv_utils"
 
----@type REC_Core.Shared.Groups
-local shGroups = require "@REC_Core.shared.sh_groups"
+---@type RecCore.Shared.Groups
+local shGroups = require "@rec_core.shared.sh_groups"
 
 ---[[
 ---     Server side state
 ---     Who is loaded, and the flags the rest of the server reads.
 ---]]
----@class REC_Core.Server.Manager.ServerManager
+---@class RecCore.Server.Manager.ServerManager
 local serverManager = {
 
-    ---@type REC_Core.Server.Manager.ServerManager.Info
+    ---@type RecCore.Server.Manager.ServerManager.Info
     info = {
         isActive = false,
         isDatabaseReady = false,
@@ -100,13 +100,13 @@ function serverManager:init()
 end
 
 ---@param citizenId string
----@return REC_Core.Server.Class.Character|nil
+---@return RecCore.Server.Class.Character|nil
 function serverManager:getCharacter(citizenId)
     return self.info.characters[citizenId]
 end
 
 ---@param playerId integer
----@return REC_Core.Server.Class.Character|nil
+---@return RecCore.Server.Class.Character|nil
 function serverManager:getCharacterByPlayerId(playerId)
 
     local citizenId = self.info.playerIdToCitizenId[tostring(playerId)]
@@ -117,7 +117,7 @@ function serverManager:getCharacterByPlayerId(playerId)
     return self:getCharacter(citizenId)
 end
 
----@param character REC_Core.Server.Class.Character
+---@param character RecCore.Server.Class.Character
 ---@return boolean
 function serverManager:register(character)
     local info = self.info
@@ -184,10 +184,10 @@ end
 
 return serverManager
 
----@class REC_Core.Server.Manager.ServerManager.Info
+---@class RecCore.Server.Manager.ServerManager.Info
 ---@field isActive boolean
 ---@field isDatabaseReady boolean
----@field characters table<string, REC_Core.Server.Class.Character> citizenId -> character
+---@field characters table<string, RecCore.Server.Class.Character> citizenId -> character
 ---@field playerIdToCitizenId table<string, string>
 ---@field loading table<string, true> players in the middle of selectCharacter
 ---@field shouldRunThread boolean

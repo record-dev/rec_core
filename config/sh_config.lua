@@ -1,11 +1,11 @@
 
 ---[[
----     REC_Core shared config
+---     rec_core shared config
 ---     What each setting does, and why the defaults are what they are:
 ---     https://docs.re-cord.dev/en/common-dependencies/rec_core
 ---]]
 
----@class REC_Core.Shared.Config
+---@class RecCore.Shared.Config
 local config = {}
 
 ---[[
@@ -27,7 +27,7 @@ config.language = "ja"
 ---     default is the balance a new character starts with, allowNegative lets
 ---     removeMoney overdraw the account.
 ---]]
----@type table<string, REC_Core.Config.Account>
+---@type table<string, RecCore.Config.Account>
 config.accounts = {
 
     ["cash"] = {
@@ -135,7 +135,7 @@ config.spawn = {
     ---@type boolean
     applyDefaultModel = true,
 
-    ---@type table<REC_Core.Shared.Enum.Genders, string>
+    ---@type table<RecCore.Shared.Enum.Genders, string>
     models = {
         male = "mp_m_freemode_01",
         female = "mp_f_freemode_01",

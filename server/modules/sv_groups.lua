@@ -1,58 +1,58 @@
 
----@type REC_Core.Shared.Config
-local shCfg = require "@REC_Core.config.sh_config"
+---@type RecCore.Shared.Config
+local shCfg = require "@rec_core.config.sh_config"
 
----@type REC_Core.Shared.Enum
-local shEnums = require "@REC_Core.shared.sh_enum"
+---@type RecCore.Shared.Enum
+local shEnums = require "@rec_core.shared.sh_enum"
 local groupTypes = shEnums.groupTypes
 
----@type REC_Core.Shared.Functions
-local functions = require "@REC_Core.shared.sh_functions"
+---@type RecCore.Shared.Functions
+local functions = require "@rec_core.shared.sh_functions"
 
----@type REC_Core.Shared.Events
-local events = require "@REC_Core.shared.sh_event"
+---@type RecCore.Shared.Events
+local events = require "@rec_core.shared.sh_event"
 
----@type REC_Core.Shared.Groups
-local shGroups = require "@REC_Core.shared.sh_groups"
+---@type RecCore.Shared.Groups
+local shGroups = require "@rec_core.shared.sh_groups"
 
----@type REC_Core.Locales
-local locales = require ("@REC_Core.locales.".. shCfg.language)
+---@type RecCore.Locales
+local locales = require ("@rec_core.locales.".. shCfg.language)
 
----@type REC_Core.Server.Utils
-local utils = require "@REC_Core.server.sv_utils"
+---@type RecCore.Server.Utils
+local utils = require "@rec_core.server.sv_utils"
 
----@type REC_Core.Server.Handler
-local handler = require "@REC_Core.handler.sv_handler"
+---@type RecCore.Server.Handler
+local handler = require "@rec_core.handler.sv_handler"
 
----@type REC_Core.Server.Repository
-local repository = require "@REC_Core.server.sv_repository"
+---@type RecCore.Server.Repository
+local repository = require "@rec_core.server.sv_repository"
 
----@type REC_Core.Server.Manager.ServerManager
-local serverManager = require "@REC_Core.server.manager.sv_serverManager"
+---@type RecCore.Server.Manager.ServerManager
+local serverManager = require "@rec_core.server.manager.sv_serverManager"
 
----@type REC_Core.Server.Modules.Players
-local players = require "@REC_Core.server.modules.sv_players"
+---@type RecCore.Server.Modules.Players
+local players = require "@rec_core.server.modules.sv_players"
 
 ---[[
 ---     Jobs and gangs of loaded characters
 ---]]
----@class REC_Core.Server.Modules.Groups
+---@class RecCore.Server.Modules.Groups
 local groups = {}
 
 ---[[
 ---     Announce a group change to the client, the handler and the server
 ---]]
----@param groupType REC_Core.Shared.Enum.GroupTypes
----@param character REC_Core.Server.Class.Character
----@param group REC_Core.Shared.Character.Group
----@param oldGroup REC_Core.Shared.Character.Group
+---@param groupType RecCore.Shared.Enum.GroupTypes
+---@param character RecCore.Server.Class.Character
+---@param group RecCore.Shared.Character.Group
+---@param oldGroup RecCore.Shared.Character.Group
 local function announce(groupType, character, group, oldGroup)
     local info = character.info
     local playerId = info.playerId
 
     if groupType == groupTypes.job then
 
-        ---@type REC_Core.Server.Main.JobUpdate.Payload
+        ---@type RecCore.Server.Main.JobUpdate.Payload
         local payload = {
             citizenId = info.citizenId,
             job = functions:deepCopy(group),
@@ -70,7 +70,7 @@ local function announce(groupType, character, group, oldGroup)
         return
     end
 
-    ---@type REC_Core.Server.Main.GangUpdate.Payload
+    ---@type RecCore.Server.Main.GangUpdate.Payload
     local payload = {
         citizenId = info.citizenId,
         gang = functions:deepCopy(group),
@@ -87,9 +87,9 @@ local function announce(groupType, character, group, oldGroup)
     utils:notify(playerId, "info", locales.notify.title, (locales.notify.gangUpdated):format(group.label, group.grade.name))
 end
 
----@param groupType REC_Core.Shared.Enum.GroupTypes
+---@param groupType RecCore.Shared.Enum.GroupTypes
 ---@param playerId integer
----@return REC_Core.Shared.Character.Group|nil
+---@return RecCore.Shared.Character.Group|nil
 function groups:get(groupType, playerId)
 
     local character = serverManager:getCharacterByPlayerId(playerId)
@@ -103,7 +103,7 @@ end
 ---[[
 ---     Give a loaded character a job or gang
 ---]]
----@param groupType REC_Core.Shared.Enum.GroupTypes
+---@param groupType RecCore.Shared.Enum.GroupTypes
 ---@param playerId integer
 ---@param name string
 ---@param grade? integer defaults to 0
@@ -164,7 +164,7 @@ function groups:setDuty(playerId, onDuty)
 
     character:setGroup(groupTypes.job, job)
 
-    ---@type REC_Core.Server.Main.JobUpdate.Payload
+    ---@type RecCore.Server.Main.JobUpdate.Payload
     local jobPayload = {
         citizenId = info.citizenId,
         job = functions:deepCopy(job),
@@ -173,7 +173,7 @@ function groups:setDuty(playerId, onDuty)
 
     TriggerClientEvent(events.client.updateJob, playerId, jobPayload)
 
-    ---@type REC_Core.Server.Main.DutyChange.Payload
+    ---@type RecCore.Server.Main.DutyChange.Payload
     local payload = {
         citizenId = info.citizenId,
         onDuty = onDuty,
@@ -195,7 +195,7 @@ end
 ---[[
 ---     Whether a loaded character holds one of the groups
 ---]]
----@param groupType REC_Core.Shared.Enum.GroupTypes
+---@param groupType RecCore.Shared.Enum.GroupTypes
 ---@param playerId integer
 ---@param names string|string[]
 ---@param grades? table<integer, true>|integer[]
@@ -214,7 +214,7 @@ end
 ---[[
 ---     How many loaded characters hold one of the groups
 ---]]
----@param groupType REC_Core.Shared.Enum.GroupTypes
+---@param groupType RecCore.Shared.Enum.GroupTypes
 ---@param names string|string[]
 ---@param grades? table<integer, true>|integer[]
 ---@param onDutyOnly? boolean
@@ -236,7 +236,7 @@ end
 ---[[
 ---     Give a character that is not loaded a job or gang, straight to the DB
 ---]]
----@param groupType REC_Core.Shared.Enum.GroupTypes
+---@param groupType RecCore.Shared.Enum.GroupTypes
 ---@param citizenId string
 ---@param name string
 ---@param grade? integer

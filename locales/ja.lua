@@ -1,5 +1,5 @@
 
----@type REC_Core.Locales
+---@type RecCore.Locales
 return {
 
     connect = {

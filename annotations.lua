@@ -4,7 +4,7 @@
 ---     Exports
 ---]]
 
-exports.REC_Core = {}
+exports.rec_core = {}
 
 ---[[
 ---     Lifecycle (server)
@@ -14,81 +14,81 @@ exports.REC_Core = {}
 ---
 ---Whether the core finished booting
 ---@return boolean
-function exports.REC_Core:isActive() end
+function exports.rec_core:isActive() end
 
 ---**`SERVER`**
 ---
 ---Whether a player has a character loaded
 ---@param playerId integer
 ---@return boolean
-function exports.REC_Core:isLoaded(playerId) end
+function exports.rec_core:isLoaded(playerId) end
 
 ---**`SERVER`**
 ---
 ---Server ids of every player with a character loaded
 ---@return integer[]
-function exports.REC_Core:getPlayerIds() end
+function exports.rec_core:getPlayerIds() end
 
 ---**`SERVER`**
 ---
 ---Every loaded character, as copies
----@return REC_Core.Server.Character[]
-function exports.REC_Core:getPlayers() end
+---@return RecCore.Server.Character[]
+function exports.rec_core:getPlayers() end
 
 ---**`SERVER`**
 ---
 ---The loaded character of a player, as a copy
 ---@param playerId integer
----@return REC_Core.Server.Character|nil
-function exports.REC_Core:getPlayerData(playerId) end
+---@return RecCore.Server.Character|nil
+function exports.rec_core:getPlayerData(playerId) end
 
 ---**`SERVER`**
 ---
 ---@param playerId integer
 ---@return string|nil
-function exports.REC_Core:getCitizenIdByPlayerId(playerId) end
+function exports.rec_core:getCitizenIdByPlayerId(playerId) end
 
 ---**`SERVER`**
 ---
 ---@param citizenId string
 ---@return integer|nil
-function exports.REC_Core:getPlayerIdByCitizenId(citizenId) end
+function exports.rec_core:getPlayerIdByCitizenId(citizenId) end
 
 ---**`SERVER`**
 ---
 ---The identifier characters are tied to (config.identifiers), e.g. license2:...
 ---@param playerId integer
 ---@return string|nil
-function exports.REC_Core:getIdentifier(playerId) end
+function exports.rec_core:getIdentifier(playerId) end
 
 ---**`SERVER`**
 ---
 ---Every character of one identifier, from the DB
 ---@param license string
----@return REC_Core.Server.Character[]|nil
-function exports.REC_Core:getCharactersByLicense(license) end
+---@return RecCore.Server.Character[]|nil
+function exports.rec_core:getCharactersByLicense(license) end
 
 ---**`SERVER`**
 ---
 ---A character from the DB, loaded or not
 ---Queries the DB directly, do not call it often
 ---@param citizenId string
----@return REC_Core.Server.Character|nil
-function exports.REC_Core:getOfflineCharacter(citizenId) end
+---@return RecCore.Server.Character|nil
+function exports.rec_core:getOfflineCharacter(citizenId) end
 
 ---**`SERVER`**
 ---
 ---Delete a character that is not loaded, with every value stored for it
 ---@param citizenId string
 ---@return boolean
-function exports.REC_Core:deleteCharacter(citizenId) end
+function exports.rec_core:deleteCharacter(citizenId) end
 
 ---**`SERVER`**
 ---
 ---Save the character and send the player back to the character menu
 ---@param playerId integer
 ---@return boolean
-function exports.REC_Core:logout(playerId) end
+function exports.rec_core:logout(playerId) end
 
 ---**`SERVER`**
 ---
@@ -96,13 +96,13 @@ function exports.REC_Core:logout(playerId) end
 ---Normally autosave and the player leaving already write, so you rarely need this
 ---@param playerId integer
 ---@return boolean
-function exports.REC_Core:save(playerId) end
+function exports.rec_core:save(playerId) end
 
 ---**`SERVER`**
 ---
 ---Write the unsaved changes of everyone right now
 ---@return integer number of characters whose save failed
-function exports.REC_Core:saveAll() end
+function exports.rec_core:saveAll() end
 
 ---**`SERVER`**
 ---
@@ -110,7 +110,7 @@ function exports.REC_Core:saveAll() end
 ---@param playerId integer
 ---@param permission string e.g. "group.admin"
 ---@return boolean
-function exports.REC_Core:hasPermission(playerId, permission) end
+function exports.rec_core:hasPermission(playerId, permission) end
 
 ---[[
 ---     Money (server)
@@ -119,21 +119,21 @@ function exports.REC_Core:hasPermission(playerId, permission) end
 ---**`SERVER`**
 ---
 ---The accounts as configured
----@return table<string, REC_Core.Config.Account>
-function exports.REC_Core:getAccounts() end
+---@return table<string, RecCore.Config.Account>
+function exports.rec_core:getAccounts() end
 
 ---**`SERVER`**
 ---
 ---@param playerId integer
 ---@param account string
 ---@return integer|nil
-function exports.REC_Core:getMoney(playerId, account) end
+function exports.rec_core:getMoney(playerId, account) end
 
 ---**`SERVER`**
 ---
 ---@param playerId integer
 ---@return table<string, integer>|nil
-function exports.REC_Core:getMoneys(playerId) end
+function exports.rec_core:getMoneys(playerId) end
 
 ---**`SERVER`**
 ---
@@ -144,7 +144,7 @@ function exports.REC_Core:getMoneys(playerId) end
 ---@param amount integer positive whole number
 ---@param reason? string
 ---@return boolean
-function exports.REC_Core:addMoney(playerId, account, amount, reason) end
+function exports.rec_core:addMoney(playerId, account, amount, reason) end
 
 ---**`SERVER`**
 ---
@@ -154,7 +154,7 @@ function exports.REC_Core:addMoney(playerId, account, amount, reason) end
 ---@param amount integer positive whole number
 ---@param reason? string
 ---@return boolean
-function exports.REC_Core:removeMoney(playerId, account, amount, reason) end
+function exports.rec_core:removeMoney(playerId, account, amount, reason) end
 
 ---**`SERVER`**
 ---
@@ -164,7 +164,7 @@ function exports.REC_Core:removeMoney(playerId, account, amount, reason) end
 ---@param amount integer the new balance
 ---@param reason? string
 ---@return boolean
-function exports.REC_Core:setMoney(playerId, account, amount, reason) end
+function exports.rec_core:setMoney(playerId, account, amount, reason) end
 
 ---**`SERVER`**
 ---
@@ -175,7 +175,7 @@ function exports.REC_Core:setMoney(playerId, account, amount, reason) end
 ---@param amount integer
 ---@param reason? string
 ---@return boolean
-function exports.REC_Core:addOfflineMoney(citizenId, account, amount, reason) end
+function exports.rec_core:addOfflineMoney(citizenId, account, amount, reason) end
 
 ---**`SERVER`**
 ---
@@ -184,7 +184,7 @@ function exports.REC_Core:addOfflineMoney(citizenId, account, amount, reason) en
 ---@param amount integer
 ---@param reason? string
 ---@return boolean
-function exports.REC_Core:removeOfflineMoney(citizenId, account, amount, reason) end
+function exports.rec_core:removeOfflineMoney(citizenId, account, amount, reason) end
 
 ---[[
 ---     Jobs and gangs (server)
@@ -193,26 +193,26 @@ function exports.REC_Core:removeOfflineMoney(citizenId, account, amount, reason)
 ---**`SERVER`**
 ---
 ---Every job as configured
----@return table<string, REC_Core.Shared.Groups.Label>
-function exports.REC_Core:getJobs() end
+---@return table<string, RecCore.Shared.Groups.Label>
+function exports.rec_core:getJobs() end
 
 ---**`SERVER`**
 ---
 ---Every gang as configured
----@return table<string, REC_Core.Shared.Groups.Label>
-function exports.REC_Core:getGangs() end
+---@return table<string, RecCore.Shared.Groups.Label>
+function exports.rec_core:getGangs() end
 
 ---**`SERVER`**
 ---
 ---@param playerId integer
----@return REC_Core.Shared.Character.Group|nil
-function exports.REC_Core:getJob(playerId) end
+---@return RecCore.Shared.Character.Group|nil
+function exports.rec_core:getJob(playerId) end
 
 ---**`SERVER`**
 ---
 ---@param playerId integer
----@return REC_Core.Shared.Character.Group|nil
-function exports.REC_Core:getGang(playerId) end
+---@return RecCore.Shared.Character.Group|nil
+function exports.rec_core:getGang(playerId) end
 
 ---**`SERVER`**
 ---
@@ -220,7 +220,7 @@ function exports.REC_Core:getGang(playerId) end
 ---@param name string job name
 ---@param grade? integer defaults to 0
 ---@return boolean
-function exports.REC_Core:setJob(playerId, name, grade) end
+function exports.rec_core:setJob(playerId, name, grade) end
 
 ---**`SERVER`**
 ---
@@ -228,14 +228,14 @@ function exports.REC_Core:setJob(playerId, name, grade) end
 ---@param name string gang name
 ---@param grade? integer defaults to 0
 ---@return boolean
-function exports.REC_Core:setGang(playerId, name, grade) end
+function exports.rec_core:setGang(playerId, name, grade) end
 
 ---**`SERVER`**
 ---
 ---@param playerId integer
 ---@param onDuty boolean
 ---@return boolean
-function exports.REC_Core:setDuty(playerId, onDuty) end
+function exports.rec_core:setDuty(playerId, onDuty) end
 
 ---**`SERVER`**
 ---
@@ -244,7 +244,7 @@ function exports.REC_Core:setDuty(playerId, onDuty) end
 ---@param grades? table<integer, true>|integer[] allowed grade levels, nil allows all
 ---@param onDutyOnly? boolean
 ---@return boolean
-function exports.REC_Core:hasJob(playerId, job, grades, onDutyOnly) end
+function exports.rec_core:hasJob(playerId, job, grades, onDutyOnly) end
 
 ---**`SERVER`**
 ---
@@ -252,7 +252,7 @@ function exports.REC_Core:hasJob(playerId, job, grades, onDutyOnly) end
 ---@param gang string|string[]
 ---@param grades? table<integer, true>|integer[]
 ---@return boolean
-function exports.REC_Core:hasGang(playerId, gang, grades) end
+function exports.rec_core:hasGang(playerId, gang, grades) end
 
 ---**`SERVER`**
 ---
@@ -261,14 +261,14 @@ function exports.REC_Core:hasGang(playerId, gang, grades) end
 ---@param grades? table<integer, true>|integer[]
 ---@param onDutyOnly? boolean
 ---@return integer
-function exports.REC_Core:countPlayersByJob(job, grades, onDutyOnly) end
+function exports.rec_core:countPlayersByJob(job, grades, onDutyOnly) end
 
 ---**`SERVER`**
 ---
 ---@param gang string|string[]
 ---@param grades? table<integer, true>|integer[]
 ---@return integer
-function exports.REC_Core:countPlayersByGang(gang, grades) end
+function exports.rec_core:countPlayersByGang(gang, grades) end
 
 ---**`SERVER`**
 ---
@@ -277,7 +277,7 @@ function exports.REC_Core:countPlayersByGang(gang, grades) end
 ---@param name string
 ---@param grade? integer
 ---@return boolean
-function exports.REC_Core:setOfflineJob(citizenId, name, grade) end
+function exports.rec_core:setOfflineJob(citizenId, name, grade) end
 
 ---**`SERVER`**
 ---
@@ -285,7 +285,7 @@ function exports.REC_Core:setOfflineJob(citizenId, name, grade) end
 ---@param name string
 ---@param grade? integer
 ---@return boolean
-function exports.REC_Core:setOfflineGang(citizenId, name, grade) end
+function exports.rec_core:setOfflineGang(citizenId, name, grade) end
 
 ---[[
 ---     Charinfo and metadata (server)
@@ -294,8 +294,8 @@ function exports.REC_Core:setOfflineGang(citizenId, name, grade) end
 ---**`SERVER`**
 ---
 ---@param playerId integer
----@return REC_Core.Shared.Character.Charinfo|nil
-function exports.REC_Core:getCharinfo(playerId) end
+---@return RecCore.Shared.Character.Charinfo|nil
+function exports.rec_core:getCharinfo(playerId) end
 
 ---**`SERVER`**
 ---
@@ -303,20 +303,20 @@ function exports.REC_Core:getCharinfo(playerId) end
 ---@param key string
 ---@param value string|number|boolean|table|nil
 ---@return boolean
-function exports.REC_Core:setCharinfo(playerId, key, value) end
+function exports.rec_core:setCharinfo(playerId, key, value) end
 
 ---**`SERVER`**
 ---
 ---@param playerId integer
 ---@param key string
 ---@return any
-function exports.REC_Core:getMetadata(playerId, key) end
+function exports.rec_core:getMetadata(playerId, key) end
 
 ---**`SERVER`**
 ---
 ---@param playerId integer
 ---@return table<string, any>|nil
-function exports.REC_Core:getAllMetadata(playerId) end
+function exports.rec_core:getAllMetadata(playerId) end
 
 ---**`SERVER`**
 ---
@@ -325,7 +325,7 @@ function exports.REC_Core:getAllMetadata(playerId) end
 ---@param key string
 ---@param value any string | number | boolean | table only
 ---@return boolean
-function exports.REC_Core:setMetadata(playerId, key, value) end
+function exports.rec_core:setMetadata(playerId, key, value) end
 
 ---[[
 ---     Value store (server)
@@ -338,7 +338,7 @@ function exports.REC_Core:setMetadata(playerId, key, value) end
 ---@param namespace string usually your own resource name
 ---@param dataKey string
 ---@return any
-function exports.REC_Core:getValue(playerId, namespace, dataKey) end
+function exports.rec_core:getValue(playerId, namespace, dataKey) end
 
 ---**`SERVER`**
 ---
@@ -346,7 +346,7 @@ function exports.REC_Core:getValue(playerId, namespace, dataKey) end
 ---@param playerId integer
 ---@param namespace string
 ---@return table<string, any>|nil
-function exports.REC_Core:getValues(playerId, namespace) end
+function exports.rec_core:getValues(playerId, namespace) end
 
 ---**`SERVER`**
 ---
@@ -356,7 +356,7 @@ function exports.REC_Core:getValues(playerId, namespace) end
 ---@param dataKey string
 ---@param value any string | number | boolean | table only
 ---@return boolean
-function exports.REC_Core:setValue(playerId, namespace, dataKey, value) end
+function exports.rec_core:setValue(playerId, namespace, dataKey, value) end
 
 ---**`SERVER`**
 ---
@@ -365,7 +365,7 @@ function exports.REC_Core:setValue(playerId, namespace, dataKey, value) end
 ---@param namespace string
 ---@param values table<string, any>
 ---@return boolean
-function exports.REC_Core:setValues(playerId, namespace, values) end
+function exports.rec_core:setValues(playerId, namespace, values) end
 
 ---**`SERVER`**
 ---
@@ -373,7 +373,7 @@ function exports.REC_Core:setValues(playerId, namespace, values) end
 ---@param namespace string
 ---@param dataKey string
 ---@return boolean
-function exports.REC_Core:removeValue(playerId, namespace, dataKey) end
+function exports.rec_core:removeValue(playerId, namespace, dataKey) end
 
 ---**`SERVER`**
 ---
@@ -381,7 +381,7 @@ function exports.REC_Core:removeValue(playerId, namespace, dataKey) end
 ---@param playerId integer
 ---@param namespace string
 ---@return boolean
-function exports.REC_Core:removeNamespace(playerId, namespace) end
+function exports.rec_core:removeNamespace(playerId, namespace) end
 
 ---**`SERVER`**
 ---
@@ -391,7 +391,7 @@ function exports.REC_Core:removeNamespace(playerId, namespace) end
 ---@param namespace string
 ---@param dataKey? string omit it to get the whole namespace
 ---@return any
-function exports.REC_Core:getOfflineValue(citizenId, namespace, dataKey) end
+function exports.rec_core:getOfflineValue(citizenId, namespace, dataKey) end
 
 ---**`SERVER`**
 ---
@@ -402,13 +402,13 @@ function exports.REC_Core:getOfflineValue(citizenId, namespace, dataKey) end
 ---@param dataKey string
 ---@param value any
 ---@return boolean
-function exports.REC_Core:setOfflineValue(citizenId, namespace, dataKey, value) end
+function exports.rec_core:setOfflineValue(citizenId, namespace, dataKey, value) end
 
 ---**`SERVER`**
 ---
 ---The shared config, as a copy
----@return REC_Core.Shared.Config
-function exports.REC_Core:getConfig() end
+---@return RecCore.Shared.Config
+function exports.rec_core:getConfig() end
 
 ---[[
 ---     Client
@@ -418,50 +418,50 @@ function exports.REC_Core:getConfig() end
 ---
 ---Whether our character is loaded
 ---@return boolean
-function exports.REC_Core:isLoaded() end
+function exports.rec_core:isLoaded() end
 
 ---**`CLIENT`**
 ---
 ---Our character, as a copy
----@return REC_Core.Shared.Character|nil
-function exports.REC_Core:getPlayerData() end
+---@return RecCore.Shared.Character|nil
+function exports.rec_core:getPlayerData() end
 
 ---**`CLIENT`**
 ---
 ---@return string|nil
-function exports.REC_Core:getCitizenId() end
+function exports.rec_core:getCitizenId() end
 
 ---**`CLIENT`**
 ---
----@return REC_Core.Shared.Character.Charinfo|nil
-function exports.REC_Core:getCharinfo() end
+---@return RecCore.Shared.Character.Charinfo|nil
+function exports.rec_core:getCharinfo() end
 
 ---**`CLIENT`**
 ---
----@return REC_Core.Shared.Character.Group|nil
-function exports.REC_Core:getJob() end
+---@return RecCore.Shared.Character.Group|nil
+function exports.rec_core:getJob() end
 
 ---**`CLIENT`**
 ---
----@return REC_Core.Shared.Character.Group|nil
-function exports.REC_Core:getGang() end
+---@return RecCore.Shared.Character.Group|nil
+function exports.rec_core:getGang() end
 
 ---**`CLIENT`**
 ---
 ---@param account string
 ---@return integer|nil
-function exports.REC_Core:getMoney(account) end
+function exports.rec_core:getMoney(account) end
 
 ---**`CLIENT`**
 ---
 ---@return table<string, integer>|nil
-function exports.REC_Core:getMoneys() end
+function exports.rec_core:getMoneys() end
 
 ---**`CLIENT`**
 ---
 ---@param key string
 ---@return any
-function exports.REC_Core:getMetadata(key) end
+function exports.rec_core:getMetadata(key) end
 
 ---**`CLIENT`**
 ---
@@ -470,14 +470,14 @@ function exports.REC_Core:getMetadata(key) end
 ---@param namespace string
 ---@param dataKey string
 ---@return any
-function exports.REC_Core:getValue(namespace, dataKey) end
+function exports.rec_core:getValue(namespace, dataKey) end
 
 ---**`CLIENT`**
 ---
 ---All our own values in a namespace, as a copy
 ---@param namespace string
 ---@return table<string, any>|nil
-function exports.REC_Core:getValues(namespace) end
+function exports.rec_core:getValues(namespace) end
 
 ---**`CLIENT`**
 ---
@@ -485,20 +485,20 @@ function exports.REC_Core:getValues(namespace) end
 ---@param grades? table<integer, true>|integer[]
 ---@param onDutyOnly? boolean
 ---@return boolean
-function exports.REC_Core:hasJob(job, grades, onDutyOnly) end
+function exports.rec_core:hasJob(job, grades, onDutyOnly) end
 
 ---**`CLIENT`**
 ---
 ---@param gang string|string[]
 ---@param grades? table<integer, true>|integer[]
 ---@return boolean
-function exports.REC_Core:hasGang(gang, grades) end
+function exports.rec_core:hasGang(gang, grades) end
 
 ---**`CLIENT`**
 ---
 ---Back to the character menu
 ---@return boolean
-function exports.REC_Core:logout() end
+function exports.rec_core:logout() end
 
 ---[[
 ---     Exports End
@@ -508,28 +508,28 @@ function exports.REC_Core:logout() end
 ---     Events
 ---
 ---     server (TriggerEvent, listen with AddEventHandler)
----         REC_Core:server:onPlayerLoaded        (playerId, REC_Core.Server.Main.PlayerLoaded.Payload)
----         REC_Core:server:onPlayerUnloaded      (playerId, REC_Core.Server.Main.PlayerUnloaded.Payload)
----         REC_Core:server:onCharacterCreated    (playerId, REC_Core.Server.Main.CharacterCreated.Payload)
----         REC_Core:server:onCharacterDeleted    (playerId, REC_Core.Server.Main.CharacterDeleted.Payload)
----         REC_Core:server:onMoneyChange         (playerId, REC_Core.Server.Main.MoneyChange.Payload)
----         REC_Core:server:onOfflineMoneyChange  (REC_Core.Server.Main.OfflineMoneyChange.Payload)
----         REC_Core:server:onJobUpdate           (playerId, REC_Core.Server.Main.JobUpdate.Payload)
----         REC_Core:server:onGangUpdate          (playerId, REC_Core.Server.Main.GangUpdate.Payload)
----         REC_Core:server:onDutyChange          (playerId, REC_Core.Server.Main.DutyChange.Payload)
----         REC_Core:server:onCharinfoChange      (playerId, REC_Core.Server.Main.CharinfoChange.Payload)
----         REC_Core:server:onMetadataChange      (playerId, REC_Core.Server.Main.MetadataChange.Payload)
----         REC_Core:server:onValueChange         (playerId, REC_Core.Server.Main.ValueChange.Payload)
+---         rec_core:server:onPlayerLoaded        (playerId, RecCore.Server.Main.PlayerLoaded.Payload)
+---         rec_core:server:onPlayerUnloaded      (playerId, RecCore.Server.Main.PlayerUnloaded.Payload)
+---         rec_core:server:onCharacterCreated    (playerId, RecCore.Server.Main.CharacterCreated.Payload)
+---         rec_core:server:onCharacterDeleted    (playerId, RecCore.Server.Main.CharacterDeleted.Payload)
+---         rec_core:server:onMoneyChange         (playerId, RecCore.Server.Main.MoneyChange.Payload)
+---         rec_core:server:onOfflineMoneyChange  (RecCore.Server.Main.OfflineMoneyChange.Payload)
+---         rec_core:server:onJobUpdate           (playerId, RecCore.Server.Main.JobUpdate.Payload)
+---         rec_core:server:onGangUpdate          (playerId, RecCore.Server.Main.GangUpdate.Payload)
+---         rec_core:server:onDutyChange          (playerId, RecCore.Server.Main.DutyChange.Payload)
+---         rec_core:server:onCharinfoChange      (playerId, RecCore.Server.Main.CharinfoChange.Payload)
+---         rec_core:server:onMetadataChange      (playerId, RecCore.Server.Main.MetadataChange.Payload)
+---         rec_core:server:onValueChange         (playerId, RecCore.Server.Main.ValueChange.Payload)
 ---
 ---     client (local TriggerEvent, listen with AddEventHandler)
----         REC_Core:client:onPlayerLoaded        (REC_Core.Client.Main.PlayerLoaded.Payload)
----         REC_Core:client:onPlayerUnloaded      (REC_Core.Client.Main.PlayerUnloaded.Payload)
----         REC_Core:client:onMoneyChange         (REC_Core.Server.Main.MoneyChange.Payload)
----         REC_Core:client:onJobUpdate           (REC_Core.Server.Main.JobUpdate.Payload)
----         REC_Core:client:onGangUpdate          (REC_Core.Server.Main.GangUpdate.Payload)
----         REC_Core:client:onCharinfoChange      (REC_Core.Server.Main.CharinfoChange.Payload)
----         REC_Core:client:onMetadataChange      (REC_Core.Server.Main.MetadataChange.Payload)
----         REC_Core:client:onValueChange         (REC_Core.Client.Main.UpdateValue.Payload)
+---         rec_core:client:onPlayerLoaded        (RecCore.Client.Main.PlayerLoaded.Payload)
+---         rec_core:client:onPlayerUnloaded      (RecCore.Client.Main.PlayerUnloaded.Payload)
+---         rec_core:client:onMoneyChange         (RecCore.Server.Main.MoneyChange.Payload)
+---         rec_core:client:onJobUpdate           (RecCore.Server.Main.JobUpdate.Payload)
+---         rec_core:client:onGangUpdate          (RecCore.Server.Main.GangUpdate.Payload)
+---         rec_core:client:onCharinfoChange      (RecCore.Server.Main.CharinfoChange.Payload)
+---         rec_core:client:onMetadataChange      (RecCore.Server.Main.MetadataChange.Payload)
+---         rec_core:client:onValueChange         (RecCore.Client.Main.UpdateValue.Payload)
 ---
 ---     state bag
 ---         Player(playerId).state.citizenId       while a character is loaded
@@ -540,51 +540,51 @@ function exports.REC_Core:logout() end
 ---]]
 
 ---The character as the client sees it
----@class REC_Core.Shared.Character
+---@class RecCore.Shared.Character
 ---@field citizenId string
 ---@field slot integer
----@field charinfo REC_Core.Shared.Character.Charinfo
----@field job REC_Core.Shared.Character.Group
----@field gang REC_Core.Shared.Character.Group
+---@field charinfo RecCore.Shared.Character.Charinfo
+---@field job RecCore.Shared.Character.Group
+---@field gang RecCore.Shared.Character.Group
 ---@field money table<string, integer> account -> balance
 ---@field metadata table<string, any>
----@field position REC_Core.Shared.Position|nil where the last save left it
+---@field position RecCore.Shared.Position|nil where the last save left it
 ---@field lastLoggedOutAt? string|integer
 
 ---The character as the server sees it
----@class REC_Core.Server.Character: REC_Core.Shared.Character
+---@class RecCore.Server.Character: RecCore.Shared.Character
 ---@field playerId integer|nil nil when read from the DB while offline
 ---@field license string
 ---@field loadedAt? integer os.time() of the load
 
----@class REC_Core.Shared.Character.Charinfo
+---@class RecCore.Shared.Character.Charinfo
 ---@field firstname string
 ---@field lastname string
 ---@field birthdate string YYYY-MM-DD
----@field gender REC_Core.Shared.Enum.Genders
+---@field gender RecCore.Shared.Enum.Genders
 ---@field nationality string
 ---@field [string] any anything setCharinfo added
 
----@class REC_Core.Shared.Character.Group
+---@class RecCore.Shared.Character.Group
 ---@field name string
 ---@field label string
 ---@field type? string
----@field grade REC_Core.Shared.Character.Group.Grade
+---@field grade RecCore.Shared.Character.Group.Grade
 ---@field onDuty? boolean job only
 
----@class REC_Core.Shared.Character.Group.Grade
+---@class RecCore.Shared.Character.Group.Grade
 ---@field level integer
 ---@field name string
 ---@field isBoss boolean
 ---@field payment integer
 
 ---What the DB keeps of a group
----@class REC_Core.Shared.Character.StoredGroup
+---@class RecCore.Shared.Character.StoredGroup
 ---@field name string
 ---@field grade integer
 ---@field onDuty? boolean
 
----@class REC_Core.Shared.Position
+---@class RecCore.Shared.Position
 ---@field x number
 ---@field y number
 ---@field z number
@@ -594,87 +594,87 @@ function exports.REC_Core:logout() end
 ---     Config
 ---]]
 
----@class REC_Core.Config.Account
+---@class RecCore.Config.Account
 ---@field label string
 ---@field default integer balance a new character starts with
 ---@field allowNegative? boolean
 
----@class REC_Core.Config.Group
+---@class RecCore.Config.Group
 ---@field label string
 ---@field type? string
 ---@field defaultDuty? boolean job only
----@field grades table<integer, REC_Core.Config.Group.Grade>
+---@field grades table<integer, RecCore.Config.Group.Grade>
 
----@class REC_Core.Config.Group.Grade
+---@class RecCore.Config.Group.Grade
 ---@field name string
 ---@field payment? integer
 ---@field isBoss? boolean
 
----@class REC_Core.Config.Job: REC_Core.Config.Group
+---@class RecCore.Config.Job: RecCore.Config.Group
 ---@field defaultDuty? boolean
 
----@class REC_Core.Config.Gang: REC_Core.Config.Group
+---@class RecCore.Config.Gang: RecCore.Config.Group
 
 ---[[
 ---     Server event payloads
 ---]]
 
----@class REC_Core.Server.Main.PlayerLoaded.Payload
+---@class RecCore.Server.Main.PlayerLoaded.Payload
 ---@field citizenId string
----@field character REC_Core.Server.Character
+---@field character RecCore.Server.Character
 
----@class REC_Core.Server.Main.PlayerUnloaded.Payload
+---@class RecCore.Server.Main.PlayerUnloaded.Payload
 ---@field citizenId string
----@field reason REC_Core.Shared.Enum.UnloadReasons
+---@field reason RecCore.Shared.Enum.UnloadReasons
 
----@class REC_Core.Server.Main.CharacterCreated.Payload
+---@class RecCore.Server.Main.CharacterCreated.Payload
 ---@field citizenId string
----@field character REC_Core.Server.Character
+---@field character RecCore.Server.Character
 
----@class REC_Core.Server.Main.CharacterDeleted.Payload
+---@class RecCore.Server.Main.CharacterDeleted.Payload
 ---@field citizenId string
 
----@class REC_Core.Server.Main.MoneyChange.Payload
+---@class RecCore.Server.Main.MoneyChange.Payload
 ---@field citizenId string
 ---@field account string
----@field action REC_Core.Shared.Enum.MoneyActions
+---@field action RecCore.Shared.Enum.MoneyActions
 ---@field amount integer the argument of the call: the delta for add / remove, the new balance for set
 ---@field delta integer balance after minus balance before, negative for a removal
 ---@field balance integer balance after
 ---@field reason string never empty, "@<resource>" when the caller gave none
 ---@field resource string resource that made the change
 
----@class REC_Core.Server.Main.OfflineMoneyChange.Payload: REC_Core.Server.Main.MoneyChange.Payload
+---@class RecCore.Server.Main.OfflineMoneyChange.Payload: RecCore.Server.Main.MoneyChange.Payload
 
----@class REC_Core.Server.Main.JobUpdate.Payload
+---@class RecCore.Server.Main.JobUpdate.Payload
 ---@field citizenId string
----@field job REC_Core.Shared.Character.Group
----@field oldJob REC_Core.Shared.Character.Group
+---@field job RecCore.Shared.Character.Group
+---@field oldJob RecCore.Shared.Character.Group
 
----@class REC_Core.Server.Main.GangUpdate.Payload
+---@class RecCore.Server.Main.GangUpdate.Payload
 ---@field citizenId string
----@field gang REC_Core.Shared.Character.Group
----@field oldGang REC_Core.Shared.Character.Group
+---@field gang RecCore.Shared.Character.Group
+---@field oldGang RecCore.Shared.Character.Group
 
----@class REC_Core.Server.Main.DutyChange.Payload
+---@class RecCore.Server.Main.DutyChange.Payload
 ---@field citizenId string
 ---@field onDuty boolean
----@field job REC_Core.Shared.Character.Group
+---@field job RecCore.Shared.Character.Group
 
----@class REC_Core.Server.Main.CharinfoChange.Payload
+---@class RecCore.Server.Main.CharinfoChange.Payload
 ---@field citizenId string
 ---@field key string
 ---@field oldValue any
 ---@field newValue any
----@field charinfo REC_Core.Shared.Character.Charinfo the whole charinfo after the change
+---@field charinfo RecCore.Shared.Character.Charinfo the whole charinfo after the change
 
----@class REC_Core.Server.Main.MetadataChange.Payload
+---@class RecCore.Server.Main.MetadataChange.Payload
 ---@field citizenId string
 ---@field key string
 ---@field oldValue any
 ---@field newValue any
 
----@class REC_Core.Server.Main.ValueChange.Payload
+---@class RecCore.Server.Main.ValueChange.Payload
 ---@field citizenId string
 ---@field namespace string
 ---@field dataKey string
@@ -685,25 +685,25 @@ function exports.REC_Core:logout() end
 ---     Client event payloads
 ---]]
 
----@class REC_Core.Client.Main.PlayerLoaded.Payload
----@field character REC_Core.Shared.Character
+---@class RecCore.Client.Main.PlayerLoaded.Payload
+---@field character RecCore.Shared.Character
 
----@class REC_Core.Client.Main.PlayerUnloaded.Payload
----@field reason REC_Core.Shared.Enum.UnloadReasons
+---@class RecCore.Client.Main.PlayerUnloaded.Payload
+---@field reason RecCore.Shared.Enum.UnloadReasons
 
----@class REC_Core.Client.Main.SyncPlayerData.Payload
----@field character REC_Core.Shared.Character
+---@class RecCore.Client.Main.SyncPlayerData.Payload
+---@field character RecCore.Shared.Character
 ---@field data table<string, table<string, any>> namespace -> dataKey -> value, blocked namespaces left out
 
----@class REC_Core.Client.Main.UpdateValue.Payload
+---@class RecCore.Client.Main.UpdateValue.Payload
 ---@field namespace string
 ---@field dataKey string
 ---@field value any
 
----@class REC_Core.Client.Main.Reset.Payload
----@field reason REC_Core.Shared.Enum.UnloadReasons
+---@class RecCore.Client.Main.Reset.Payload
+---@field reason RecCore.Shared.Enum.UnloadReasons
 
----@class REC_Core.Client.Main.Notify.Payload
+---@class RecCore.Client.Main.Notify.Payload
 ---@field type "info" | "success" | "warning" | "error"
 ---@field title string
 ---@field description string
@@ -713,47 +713,47 @@ function exports.REC_Core:logout() end
 ---     Callback payloads
 ---]]
 
----@class REC_Core.Server.Callbacks.GetStatus.Return
+---@class RecCore.Server.Callbacks.GetStatus.Return
 ---@field active boolean
 ---@field databaseReady boolean
----@field character? REC_Core.Shared.Character set when the server already has one loaded
+---@field character? RecCore.Shared.Character set when the server already has one loaded
 ---@field data? table<string, table<string, any>>
 
----@class REC_Core.Server.Callbacks.GetCharacters.Return
+---@class RecCore.Server.Callbacks.GetCharacters.Return
 ---@field ok boolean
----@field error? REC_Core.Shared.Enum.Errors
----@field characters? REC_Core.Server.Callbacks.GetCharacters.Character[]
+---@field error? RecCore.Shared.Enum.Errors
+---@field characters? RecCore.Server.Callbacks.GetCharacters.Character[]
 ---@field maxSlots? integer
 ---@field allowDelete? boolean
 
----@class REC_Core.Server.Callbacks.GetCharacters.Character
+---@class RecCore.Server.Callbacks.GetCharacters.Character
 ---@field citizenId string
 ---@field slot integer
----@field charinfo REC_Core.Shared.Character.Charinfo
----@field job REC_Core.Shared.Character.Group
----@field gang REC_Core.Shared.Character.Group
+---@field charinfo RecCore.Shared.Character.Charinfo
+---@field job RecCore.Shared.Character.Group
+---@field gang RecCore.Shared.Character.Group
 ---@field lastLoggedOutAt? string|integer
 
----@class REC_Core.Server.Callbacks.CreateCharacter.Input
+---@class RecCore.Server.Callbacks.CreateCharacter.Input
 ---@field firstname string
 ---@field lastname string
 ---@field birthdate string YYYY-MM-DD
----@field gender REC_Core.Shared.Enum.Genders
+---@field gender RecCore.Shared.Enum.Genders
 ---@field nationality? string
 
----@class REC_Core.Server.Callbacks.CreateCharacter.Return
+---@class RecCore.Server.Callbacks.CreateCharacter.Return
 ---@field ok boolean
----@field error? REC_Core.Shared.Enum.Errors
+---@field error? RecCore.Shared.Enum.Errors
 ---@field citizenId? string
 
----@class REC_Core.Server.Callbacks.DeleteCharacter.Return
+---@class RecCore.Server.Callbacks.DeleteCharacter.Return
 ---@field ok boolean
----@field error? REC_Core.Shared.Enum.Errors
+---@field error? RecCore.Shared.Enum.Errors
 
----@class REC_Core.Server.Callbacks.SelectCharacter.Return
+---@class RecCore.Server.Callbacks.SelectCharacter.Return
 ---@field ok boolean
----@field error? REC_Core.Shared.Enum.Errors
----@field character? REC_Core.Shared.Character
+---@field error? RecCore.Shared.Enum.Errors
+---@field character? RecCore.Shared.Character
 ---@field data? table<string, table<string, any>>
 ---@field spawn? vector4
 
@@ -761,19 +761,19 @@ function exports.REC_Core:logout() end
 ---     Locales
 ---]]
 
----@class REC_Core.Locales
----@field connect REC_Core.Locales.Connect
----@field menu REC_Core.Locales.Menu
----@field create REC_Core.Locales.Create
----@field delete REC_Core.Locales.Delete
----@field notify REC_Core.Locales.Notify
----@field error REC_Core.Locales.Error
----@field command REC_Core.Locales.Command
+---@class RecCore.Locales
+---@field connect RecCore.Locales.Connect
+---@field menu RecCore.Locales.Menu
+---@field create RecCore.Locales.Create
+---@field delete RecCore.Locales.Delete
+---@field notify RecCore.Locales.Notify
+---@field error RecCore.Locales.Error
+---@field command RecCore.Locales.Command
 
----@class REC_Core.Locales.Connect
+---@class RecCore.Locales.Connect
 ---@field noIdentifier string
 
----@class REC_Core.Locales.Menu
+---@class RecCore.Locales.Menu
 ---@field title string
 ---@field character_description string %s job label, %s last played
 ---@field lastPlayed_never string
@@ -785,7 +785,7 @@ function exports.REC_Core:logout() end
 ---@field delete_description string
 ---@field back string
 
----@class REC_Core.Locales.Create
+---@class RecCore.Locales.Create
 ---@field title string
 ---@field firstName string
 ---@field lastName string
@@ -795,13 +795,13 @@ function exports.REC_Core:logout() end
 ---@field gender_female string
 ---@field nationality string
 
----@class REC_Core.Locales.Delete
+---@class RecCore.Locales.Delete
 ---@field header string
 ---@field content string %s %s first and last name
 ---@field confirm string
 ---@field cancel string
 
----@class REC_Core.Locales.Notify
+---@class RecCore.Locales.Notify
 ---@field title string
 ---@field characterCreated string %s %s first and last name
 ---@field characterDeleted string
@@ -814,7 +814,7 @@ function exports.REC_Core:logout() end
 ---@field dutyOff string
 ---@field paycheck string %s amount
 
----@class REC_Core.Locales.Error
+---@class RecCore.Locales.Error
 ---@field notActive string
 ---@field databaseNotReady string
 ---@field invalidInput string
@@ -826,7 +826,7 @@ function exports.REC_Core:logout() end
 ---@field generic string
 ---@field [string] string
 
----@class REC_Core.Locales.Command
+---@class RecCore.Locales.Command
 ---@field noCharacter string
 ---@field unknownJob string
 ---@field unknownGang string

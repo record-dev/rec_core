@@ -1,11 +1,11 @@
 
 ---[[
----     REC_Core server config
+---     rec_core server config
 ---     What each setting does, and why the defaults are what they are:
 ---     https://docs.re-cord.dev/en/common-dependencies/rec_core
 ---]]
 
----@class REC_Core.Server.Config
+---@class RecCore.Server.Config
 local config = {}
 
 ---[[
@@ -58,7 +58,7 @@ config.sync = {
     ---@type table<string, true>
     blockedNamespaces = {
 
-        -- ["REC_Economy"] = true,
+        -- ["rec_economy"] = true,
     },
 }
 

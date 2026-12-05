@@ -1,6 +1,6 @@
 
----@type REC_Core.Shared.Functions
-local functions = require "@REC_Core.shared.sh_functions"
+---@type RecCore.Shared.Functions
+local functions = require "@rec_core.shared.sh_functions"
 
 ---[[
 ---     One loaded character
@@ -8,18 +8,18 @@ local functions = require "@REC_Core.shared.sh_functions"
 ---     Each mark carries a revision so a save that yielded only clears the marks it
 ---     actually wrote, and a change made while it was awaiting stays dirty.
 ---]]
----@class REC_Core.Server.Class.Character
----@field info REC_Core.Server.Class.Character.Info
+---@class RecCore.Server.Class.Character
+---@field info RecCore.Server.Class.Character.Info
 local Character = {}
 Character.__index = Character
 
 ---instantiation
----@param payload REC_Core.Server.Class.Character.Payload
+---@param payload RecCore.Server.Class.Character.Payload
 ---@return self
 function Character:new(payload)
     local instance = setmetatable({}, self)
 
-    ---@type REC_Core.Server.Class.Character.Info
+    ---@type RecCore.Server.Class.Character.Info
     instance.info = {
         playerId = payload.playerId,
         license = payload.license,
@@ -52,11 +52,11 @@ end
 ---[[
 ---     Copy other resources read, nothing here points into the live state
 ---]]
----@return REC_Core.Server.Character
+---@return RecCore.Server.Character
 function Character:snapshot()
     local info = self.info
 
-    ---@type REC_Core.Server.Character
+    ---@type RecCore.Server.Character
     return {
         playerId = info.playerId,
         license = info.license,
@@ -75,7 +75,7 @@ end
 ---[[
 ---     The same without what the client has no business seeing
 ---]]
----@return REC_Core.Shared.Character
+---@return RecCore.Shared.Character
 function Character:toClientSnapshot()
 
     local snapshot = self:snapshot()
@@ -124,7 +124,7 @@ end
 ---[[
 ---     Copy of the marks a save is about to write
 ---]]
----@return REC_Core.Server.Class.Character.Dirty
+---@return RecCore.Server.Class.Character.Dirty
 function Character:takeTargets()
     return functions:deepCopy(self.info.dirty)
 end
@@ -132,7 +132,7 @@ end
 ---[[
 ---     Clear the marks a save wrote, keeping the ones that moved on since
 ---]]
----@param targets REC_Core.Server.Class.Character.Dirty
+---@param targets RecCore.Server.Class.Character.Dirty
 function Character:clearTargets(targets)
     local dirty = self.info.dirty
 
@@ -188,8 +188,8 @@ end
 ---     Group phase
 ---]]
 
----@param groupType REC_Core.Shared.Enum.GroupTypes
----@param group REC_Core.Shared.Character.Group
+---@param groupType RecCore.Shared.Enum.GroupTypes
+---@param group RecCore.Shared.Character.Group
 function Character:setGroup(groupType, group)
     self.info[groupType] = group
     self:markColumn(groupType)
@@ -293,31 +293,31 @@ end
 ---[[
 ---     Not marked, the save reads the live ped anyway
 ---]]
----@param position REC_Core.Shared.Position
+---@param position RecCore.Shared.Position
 function Character:setPosition(position)
     self.info.position = position
 end
 
 return Character
 
----@class REC_Core.Server.Class.Character.Payload
+---@class RecCore.Server.Class.Character.Payload
 ---@field playerId integer
 ---@field license string
 ---@field citizenId string
 ---@field slot integer
----@field charinfo REC_Core.Shared.Character.Charinfo
----@field job REC_Core.Shared.Character.Group
----@field gang REC_Core.Shared.Character.Group
+---@field charinfo RecCore.Shared.Character.Charinfo
+---@field job RecCore.Shared.Character.Group
+---@field gang RecCore.Shared.Character.Group
 ---@field money table<string, integer>
 ---@field metadata table<string, any>
----@field position REC_Core.Shared.Position|nil
+---@field position RecCore.Shared.Position|nil
 ---@field data table<string, table<string, any>>
 
----@class REC_Core.Server.Class.Character.Info: REC_Core.Server.Class.Character.Payload
+---@class RecCore.Server.Class.Character.Info: RecCore.Server.Class.Character.Payload
 ---@field loadedAt integer
 ---@field revision integer
----@field dirty REC_Core.Server.Class.Character.Dirty
+---@field dirty RecCore.Server.Class.Character.Dirty
 
----@class REC_Core.Server.Class.Character.Dirty
+---@class RecCore.Server.Class.Character.Dirty
 ---@field columns table<string, integer> column -> revision
 ---@field data table<string, table<string, integer>> namespace -> dataKey -> revision

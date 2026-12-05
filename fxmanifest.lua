@@ -19,16 +19,16 @@ description 'Ⓒ RE:CORD Core'
 
 dependencies {
     'oxmysql',
-    'REC_Library',
+    'rec_lib',
 }
 
 ---[[
 ---     Every file is listed by hand so nothing outside this list is ever loaded.
 ---     The order is the dependency order: a file only requires what is above it.
----     The bridge files are the only place REC_Library's lib is called from.
+---     The bridge files are the only place rec_lib's lib is called from.
 ---]]
 shared_script {
-    '@REC_Library/init.lua',
+    '@rec_lib/init.lua',
     'config/sh_config.lua',
     'config/sh_jobs.lua',
     'config/sh_gangs.lua',

@@ -1,41 +1,41 @@
 
----@type REC_Core.Shared.Config, REC_Core.Server.Config
-local shCfg, svCfg = require "@REC_Core.config.sh_config", require "@REC_Core.config.sv_config"
+---@type RecCore.Shared.Config, RecCore.Server.Config
+local shCfg, svCfg = require "@rec_core.config.sh_config", require "@rec_core.config.sv_config"
 
----@type REC_Core.Shared.Enum
-local shEnums = require "@REC_Core.shared.sh_enum"
+---@type RecCore.Shared.Enum
+local shEnums = require "@rec_core.shared.sh_enum"
 local groupTypes, genders, errors, unloadReasons = shEnums.groupTypes, shEnums.genders, shEnums.errors, shEnums.unloadReasons
 
----@type REC_Core.Shared.Functions
-local functions = require "@REC_Core.shared.sh_functions"
+---@type RecCore.Shared.Functions
+local functions = require "@rec_core.shared.sh_functions"
 
----@type REC_Core.Shared.Events
-local events = require "@REC_Core.shared.sh_event"
+---@type RecCore.Shared.Events
+local events = require "@rec_core.shared.sh_event"
 
----@type REC_Core.Shared.Groups
-local shGroups = require "@REC_Core.shared.sh_groups"
+---@type RecCore.Shared.Groups
+local shGroups = require "@rec_core.shared.sh_groups"
 
----@type REC_Core.Server.Utils
-local utils = require "@REC_Core.server.sv_utils"
+---@type RecCore.Server.Utils
+local utils = require "@rec_core.server.sv_utils"
 
----@type REC_Core.Server.Handler
-local handler = require "@REC_Core.handler.sv_handler"
+---@type RecCore.Server.Handler
+local handler = require "@rec_core.handler.sv_handler"
 
----@type REC_Core.Server.Repository
-local repository = require "@REC_Core.server.sv_repository"
+---@type RecCore.Server.Repository
+local repository = require "@rec_core.server.sv_repository"
 
----@type REC_Core.Server.Class.Character
-local Character = require "@REC_Core.server.class.sv_character"
+---@type RecCore.Server.Class.Character
+local Character = require "@rec_core.server.class.sv_character"
 
----@type REC_Core.Server.Manager.ServerManager
-local serverManager = require "@REC_Core.server.manager.sv_serverManager"
+---@type RecCore.Server.Manager.ServerManager
+local serverManager = require "@rec_core.server.manager.sv_serverManager"
 local serverManagerInfo = serverManager.info
 
 ---[[
 ---     Character lifecycle
 ---     Create, select, load, unload, delete and save.
 ---]]
----@class REC_Core.Server.Modules.Players
+---@class RecCore.Server.Modules.Players
 local players = {}
 
 
@@ -68,11 +68,11 @@ function players:filterData(data)
     return filtered
 end
 
----@param character REC_Core.Server.Class.Character
----@return REC_Core.Client.Main.SyncPlayerData.Payload
+---@param character RecCore.Server.Class.Character
+---@return RecCore.Client.Main.SyncPlayerData.Payload
 function players:getClientPayload(character)
 
-    ---@type REC_Core.Client.Main.SyncPlayerData.Payload
+    ---@type RecCore.Client.Main.SyncPlayerData.Payload
     return {
         character = character:toClientSnapshot(),
         data = self:filterData(character.info.data),
@@ -82,11 +82,11 @@ end
 ---[[
 ---     Record straight from the DB -> the snapshot other resources read
 ---]]
----@param record REC_Core.Server.Repository.CharacterRecord
----@return REC_Core.Server.Character
+---@param record RecCore.Server.Repository.CharacterRecord
+---@return RecCore.Server.Character
 function players:recordToSnapshot(record)
 
-    ---@type REC_Core.Server.Character
+    ---@type RecCore.Server.Character
     return {
         playerId = serverManager:getCharacter(record.citizenId)?.info.playerId,
         license = record.license,
@@ -132,7 +132,7 @@ end
 ---     Where the character spawns
 ---]]
 ---@param playerId integer
----@param character REC_Core.Server.Class.Character
+---@param character RecCore.Server.Class.Character
 ---@return vector4
 function players:getSpawn(playerId, character)
 
@@ -161,10 +161,10 @@ end
 ---     Whether the core is active, and the character when one is already loaded
 ---]]
 ---@param playerId integer
----@return REC_Core.Server.Callbacks.GetStatus.Return
+---@return RecCore.Server.Callbacks.GetStatus.Return
 function players:getStatus(playerId)
 
-    ---@type REC_Core.Server.Callbacks.GetStatus.Return
+    ---@type RecCore.Server.Callbacks.GetStatus.Return
     local status = {
         active = serverManagerInfo.isActive,
         databaseReady = serverManagerInfo.isDatabaseReady,
@@ -187,7 +187,7 @@ end
 ---[[
 ---     Refuses the callbacks that need the DB
 ---]]
----@return REC_Core.Shared.Enum.Errors|nil
+---@return RecCore.Shared.Enum.Errors|nil
 local function getUnavailableReason()
 
     if serverManagerInfo.isActive == false then
@@ -205,7 +205,7 @@ end
 ---     The caller's characters, for the menu
 ---]]
 ---@param playerId integer
----@return REC_Core.Server.Callbacks.GetCharacters.Return
+---@return RecCore.Server.Callbacks.GetCharacters.Return
 function players:getCharacters(playerId)
 
     local unavailable = getUnavailableReason()
@@ -223,7 +223,7 @@ function players:getCharacters(playerId)
         return { ok = false, error = errors.generic, }
     end
 
-    ---@type REC_Core.Server.Callbacks.GetCharacters.Character[]
+    ---@type RecCore.Server.Callbacks.GetCharacters.Character[]
     local characters = {}
 
     for _, record in ipairs(records) do
@@ -249,7 +249,7 @@ end
 ---     Turn what the menu sent into a charinfo, nil when anything is off
 ---]]
 ---@param input any
----@return REC_Core.Shared.Character.Charinfo|nil
+---@return RecCore.Shared.Character.Charinfo|nil
 local function validateCreateInput(input)
 
     if type(input) ~= "table" then
@@ -285,7 +285,7 @@ local function validateCreateInput(input)
         return nil
     end
 
-    ---@type REC_Core.Shared.Character.Charinfo
+    ---@type RecCore.Shared.Character.Charinfo
     return {
         firstname = firstname --[[@as string]],
         lastname = lastname --[[@as string]],
@@ -300,7 +300,7 @@ end
 ---]]
 ---@param playerId integer
 ---@param input any what the menu sent
----@return REC_Core.Server.Callbacks.CreateCharacter.Return
+---@return RecCore.Server.Callbacks.CreateCharacter.Return
 function players:createCharacter(playerId, input)
 
     local unavailable = getUnavailableReason()
@@ -389,7 +389,7 @@ function players:createCharacter(playerId, input)
             money[account] = utils:normalizeBalance(accountCfg.default) or 0
         end
 
-        ---@type REC_Core.Server.Repository.CharacterRecord
+        ---@type RecCore.Server.Repository.CharacterRecord
         local record = {
             citizenId = citizenId,
             license = license,
@@ -412,7 +412,7 @@ function players:createCharacter(playerId, input)
         -- extension point
         handler:onCharacterCreated(playerId, snapshot)
 
-        ---@type REC_Core.Server.Main.CharacterCreated.Payload
+        ---@type RecCore.Server.Main.CharacterCreated.Payload
         local payload = {
             citizenId = citizenId,
             character = snapshot,
@@ -436,7 +436,7 @@ end
 ---]]
 ---@param playerId integer
 ---@param citizenId any
----@return REC_Core.Server.Callbacks.DeleteCharacter.Return
+---@return RecCore.Server.Callbacks.DeleteCharacter.Return
 function players:deleteCharacter(playerId, citizenId)
 
     local unavailable = getUnavailableReason()
@@ -483,7 +483,7 @@ end
 ---]]
 ---@param playerId integer
 ---@param citizenId any
----@return REC_Core.Server.Callbacks.SelectCharacter.Return
+---@return RecCore.Server.Callbacks.SelectCharacter.Return
 function players:selectCharacter(playerId, citizenId)
 
     local unavailable = getUnavailableReason()
@@ -548,8 +548,8 @@ end
 ---]]
 ---@param playerId integer
 ---@param citizenId string
----@return REC_Core.Server.Class.Character|nil
----@return REC_Core.Shared.Enum.Errors|nil
+---@return RecCore.Server.Class.Character|nil
+---@return RecCore.Shared.Enum.Errors|nil
 function players:load(playerId, citizenId)
 
     local license = utils:getIdentifier(playerId)
@@ -609,7 +609,7 @@ function players:load(playerId, citizenId)
     -- extension point
     handler:onPlayerLoaded(playerId, snapshot)
 
-    ---@type REC_Core.Server.Main.PlayerLoaded.Payload
+    ---@type RecCore.Server.Main.PlayerLoaded.Payload
     local payload = {
         citizenId = citizenId,
         character = snapshot,
@@ -626,7 +626,7 @@ end
 ---     Save and dispose the character of a player
 ---]]
 ---@param playerId integer
----@param reason REC_Core.Shared.Enum.UnloadReasons
+---@param reason RecCore.Shared.Enum.UnloadReasons
 ---@return boolean
 function players:unload(playerId, reason)
 
@@ -651,7 +651,7 @@ function players:unload(playerId, reason)
         return true
     end
 
-    ---@type REC_Core.Server.Main.PlayerUnloaded.Payload
+    ---@type RecCore.Server.Main.PlayerUnloaded.Payload
     local payload = {
         citizenId = citizenId,
         reason = reason,
@@ -667,7 +667,7 @@ function players:unload(playerId, reason)
 
     if reason == unloadReasons.logout then
 
-        ---@type REC_Core.Client.Main.Reset.Payload
+        ---@type RecCore.Client.Main.Reset.Payload
         local resetPayload = {
             reason = reason,
         }
@@ -698,7 +698,7 @@ end
 ---[[
 ---     Value of a character column the way the DB stores it
 ---]]
----@param character REC_Core.Server.Class.Character
+---@param character RecCore.Server.Class.Character
 ---@param column string
 ---@return any
 local function columnValue(character, column)
@@ -718,10 +718,10 @@ end
 ---[[
 ---     Queries for everything unsaved, plus the live position
 ---]]
----@param character REC_Core.Server.Class.Character
----@param options? REC_Core.Server.Modules.Players.SaveOptions
----@return REC_Core.Server.Repository.Query[] queries
----@return REC_Core.Server.Class.Character.Dirty targets marks the queries cover
+---@param character RecCore.Server.Class.Character
+---@param options? RecCore.Server.Modules.Players.SaveOptions
+---@return RecCore.Server.Repository.Query[] queries
+---@return RecCore.Server.Class.Character.Dirty targets marks the queries cover
 local function buildSaveQueries(character, options)
     local info = character.info
 
@@ -745,7 +745,7 @@ local function buildSaveQueries(character, options)
         columns.lastLoggedOutAt = utils:now()
     end
 
-    ---@type REC_Core.Server.Repository.Query[]
+    ---@type RecCore.Server.Repository.Query[]
     local queries = {}
 
     if next(columns) ~= nil then
@@ -765,7 +765,7 @@ end
 ---     Write the unsaved changes of one character
 ---]]
 ---@param citizenId string
----@param options? REC_Core.Server.Modules.Players.SaveOptions
+---@param options? RecCore.Server.Modules.Players.SaveOptions
 ---@return boolean
 function players:save(citizenId, options)
 
@@ -864,7 +864,7 @@ end
 ---     A character straight from the DB, loaded or not
 ---]]
 ---@param citizenId string
----@return REC_Core.Server.Character|nil
+---@return RecCore.Server.Character|nil
 function players:getOfflineCharacter(citizenId)
 
     local record = repository:getCharacter(citizenId)
@@ -879,7 +879,7 @@ end
 ---     Every character of one license
 ---]]
 ---@param license string
----@return REC_Core.Server.Character[]|nil
+---@return RecCore.Server.Character[]|nil
 function players:getCharactersByLicense(license)
 
     local records = repository:getCharactersByLicense(license)
@@ -887,7 +887,7 @@ function players:getCharactersByLicense(license)
         return nil
     end
 
-    ---@type REC_Core.Server.Character[]
+    ---@type RecCore.Server.Character[]
     local characters = {}
 
     for _, record in ipairs(records) do
@@ -918,7 +918,7 @@ function players:deleteOffline(citizenId, playerId)
     -- extension point
     handler:onCharacterDeleted(playerId, citizenId)
 
-    ---@type REC_Core.Server.Main.CharacterDeleted.Payload
+    ---@type RecCore.Server.Main.CharacterDeleted.Payload
     local payload = {
         citizenId = citizenId,
     }
@@ -930,5 +930,5 @@ end
 
 return players
 
----@class REC_Core.Server.Modules.Players.SaveOptions
+---@class RecCore.Server.Modules.Players.SaveOptions
 ---@field lastLoggedOut? boolean stamp lastLoggedOutAt as well

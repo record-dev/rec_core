@@ -1,47 +1,47 @@
 
----@type REC_Core.Shared.Config, REC_Core.Server.Config
-local shCfg, svCfg = require "@REC_Core.config.sh_config", require "@REC_Core.config.sv_config"
+---@type RecCore.Shared.Config, RecCore.Server.Config
+local shCfg, svCfg = require "@rec_core.config.sh_config", require "@rec_core.config.sv_config"
 
----@type REC_Core.Shared.Enum
-local shEnums = require "@REC_Core.shared.sh_enum"
+---@type RecCore.Shared.Enum
+local shEnums = require "@rec_core.shared.sh_enum"
 local moneyActions = shEnums.moneyActions
 
----@type REC_Core.Shared.Functions
-local functions = require "@REC_Core.shared.sh_functions"
+---@type RecCore.Shared.Functions
+local functions = require "@rec_core.shared.sh_functions"
 
----@type REC_Core.Shared.Events
-local events = require "@REC_Core.shared.sh_event"
+---@type RecCore.Shared.Events
+local events = require "@rec_core.shared.sh_event"
 
----@type REC_Core.Locales
-local locales = require ("@REC_Core.locales.".. shCfg.language)
+---@type RecCore.Locales
+local locales = require ("@rec_core.locales.".. shCfg.language)
 
----@type REC_Core.Server.Utils
-local utils = require "@REC_Core.server.sv_utils"
+---@type RecCore.Server.Utils
+local utils = require "@rec_core.server.sv_utils"
 
----@type REC_Core.Server.Handler
-local handler = require "@REC_Core.handler.sv_handler"
+---@type RecCore.Server.Handler
+local handler = require "@rec_core.handler.sv_handler"
 
----@type REC_Core.Server.Repository
-local repository = require "@REC_Core.server.sv_repository"
+---@type RecCore.Server.Repository
+local repository = require "@rec_core.server.sv_repository"
 
----@type REC_Core.Server.Manager.ServerManager
-local serverManager = require "@REC_Core.server.manager.sv_serverManager"
+---@type RecCore.Server.Manager.ServerManager
+local serverManager = require "@rec_core.server.manager.sv_serverManager"
 
----@type REC_Core.Server.Modules.Players
-local players = require "@REC_Core.server.modules.sv_players"
+---@type RecCore.Server.Modules.Players
+local players = require "@rec_core.server.modules.sv_players"
 
 ---[[
 ---     Money
 ---     Every balance change goes through apply, so every change is validated,
 ---     synced, announced and saved the same way.
 ---]]
----@class REC_Core.Server.Modules.Money
+---@class RecCore.Server.Modules.Money
 local money = {}
 
 ---[[
 ---     Accounts as configured, as a copy
 ---]]
----@return table<string, REC_Core.Config.Account>
+---@return table<string, RecCore.Config.Account>
 function money:getAccounts()
     return functions:deepCopy(shCfg.accounts)
 end
@@ -73,7 +73,7 @@ end
 ---     The balance a change would leave, nil when the account does not allow it
 ---]]
 ---@param account string
----@param action REC_Core.Shared.Enum.MoneyActions
+---@param action RecCore.Shared.Enum.MoneyActions
 ---@param current integer
 ---@param amount integer
 ---@return integer|nil
@@ -103,7 +103,7 @@ end
 ---     Tell the player
 ---]]
 ---@param playerId integer
----@param action REC_Core.Shared.Enum.MoneyActions
+---@param action RecCore.Shared.Enum.MoneyActions
 ---@param account string
 ---@param delta integer
 ---@param balance integer
@@ -131,8 +131,8 @@ end
 ---[[
 ---     One balance change of a loaded character
 ---]]
----@param character REC_Core.Server.Class.Character
----@param action REC_Core.Shared.Enum.MoneyActions
+---@param character RecCore.Server.Class.Character
+---@param action RecCore.Shared.Enum.MoneyActions
 ---@param account string
 ---@param amount integer the new balance for set, the delta otherwise
 ---@param reason string
@@ -158,7 +158,7 @@ local function apply(character, action, account, amount, reason, silent)
 
     character:setMoney(account, balance)
 
-    ---@type REC_Core.Server.Main.MoneyChange.Payload
+    ---@type RecCore.Server.Main.MoneyChange.Payload
     local payload = {
         citizenId = info.citizenId,
         account = account,
@@ -229,7 +229,7 @@ end
 ---]]
 ---@param playerId integer
 ---@param account string
----@return REC_Core.Server.Class.Character|nil
+---@return RecCore.Server.Class.Character|nil
 local function getTarget(playerId, account)
 
     if money:isAccount(account) == false then
@@ -321,7 +321,7 @@ end
 ---]]
 
 ---@param citizenId string
----@param action REC_Core.Shared.Enum.MoneyActions
+---@param action RecCore.Shared.Enum.MoneyActions
 ---@param account string
 ---@param amount integer
 ---@param reason? string
@@ -359,7 +359,7 @@ local function applyOffline(citizenId, action, account, amount, reason)
         return false
     end
 
-    ---@type REC_Core.Server.Main.OfflineMoneyChange.Payload
+    ---@type RecCore.Server.Main.OfflineMoneyChange.Payload
     local payload = {
         citizenId = citizenId,
         account = account,

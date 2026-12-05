@@ -1,12 +1,12 @@
 
----@type REC_Core.Server.Utils
-local utils = require "@REC_Core.server.sv_utils"
+---@type RecCore.Server.Utils
+local utils = require "@rec_core.server.sv_utils"
 
 ---[[
 ---     DO NOT TOUCH
 ---     Table names, shared with sv_repository
 ---]]
----@class REC_Core.Server.Schema.Tables
+---@class RecCore.Server.Schema.Tables
 local tables = {
     characters = "rec_core_characters",
     data = "rec_core_data",
@@ -14,15 +14,15 @@ local tables = {
 
 ---[[
 ---     The DDL that owns the tables above
----     Applied by hand (or by REC_SQLRunner), so nothing here ever creates a table.
+---     Applied by hand (or by rec_sqlrunner), so nothing here ever creates a table.
 ---]]
 ---@type string
 local SQL_FILE = "rec_core.sql"
 
----@class REC_Core.Server.Schema
+---@class RecCore.Server.Schema
 local schema = {
 
-    ---@type REC_Core.Server.Schema.Tables
+    ---@type RecCore.Server.Schema.Tables
     tables = tables,
 }
 
