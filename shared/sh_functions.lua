@@ -1,10 +1,10 @@
 
----@class REC_Core.Shared.Functions
+---@class RecCore.Shared.Functions
 local functions = {}
 
 ---[[
 ---     Prefix every leaf with the resource name
----     { client = { syncPlayerData = "" } } -> "REC_Core:client:syncPlayerData"
+---     { client = { syncPlayerData = "" } } -> "rec_core:client:syncPlayerData"
 ---]]
 ---@param prefix string
 ---@param tbl table
@@ -199,7 +199,7 @@ end
 ---     vector4 -> { x, y, z, w } for JSON
 ---]]
 ---@param position vector4|vector3|table|nil
----@return REC_Core.Shared.Position|nil
+---@return RecCore.Shared.Position|nil
 function functions:toPositionTable(position)
 
     local vector = self:toVector4(position)
@@ -207,7 +207,7 @@ function functions:toPositionTable(position)
         return nil
     end
 
-    ---@type REC_Core.Shared.Position
+    ---@type RecCore.Shared.Position
     return {
         x = vector.x,
         y = vector.y,

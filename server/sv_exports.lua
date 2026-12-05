@@ -1,35 +1,35 @@
 
----@type REC_Core.Shared.Config
-local shCfg = require "@REC_Core.config.sh_config"
+---@type RecCore.Shared.Config
+local shCfg = require "@rec_core.config.sh_config"
 
----@type REC_Core.Shared.Enum
-local shEnums = require "@REC_Core.shared.sh_enum"
+---@type RecCore.Shared.Enum
+local shEnums = require "@rec_core.shared.sh_enum"
 local groupTypes = shEnums.groupTypes
 
----@type REC_Core.Shared.Functions
-local functions = require "@REC_Core.shared.sh_functions"
+---@type RecCore.Shared.Functions
+local functions = require "@rec_core.shared.sh_functions"
 
----@type REC_Core.Shared.Groups
-local shGroups = require "@REC_Core.shared.sh_groups"
+---@type RecCore.Shared.Groups
+local shGroups = require "@rec_core.shared.sh_groups"
 
----@type REC_Core.Server.Utils
-local utils = require "@REC_Core.server.sv_utils"
+---@type RecCore.Server.Utils
+local utils = require "@rec_core.server.sv_utils"
 
----@type REC_Core.Server.Manager.ServerManager
-local serverManager = require "@REC_Core.server.manager.sv_serverManager"
+---@type RecCore.Server.Manager.ServerManager
+local serverManager = require "@rec_core.server.manager.sv_serverManager"
 local serverManagerInfo = serverManager.info
 
----@type REC_Core.Server.Modules.Players
-local players = require "@REC_Core.server.modules.sv_players"
+---@type RecCore.Server.Modules.Players
+local players = require "@rec_core.server.modules.sv_players"
 
----@type REC_Core.Server.Modules.Money
-local money = require "@REC_Core.server.modules.sv_money"
+---@type RecCore.Server.Modules.Money
+local money = require "@rec_core.server.modules.sv_money"
 
----@type REC_Core.Server.Modules.Groups
-local groups = require "@REC_Core.server.modules.sv_groups"
+---@type RecCore.Server.Modules.Groups
+local groups = require "@rec_core.server.modules.sv_groups"
 
----@type REC_Core.Server.Modules.Data
-local data = require "@REC_Core.server.modules.sv_data"
+---@type RecCore.Server.Modules.Data
+local data = require "@rec_core.server.modules.sv_data"
 
 
 
@@ -109,10 +109,10 @@ end)
 ---[[
 ---     every loaded character
 ---]]
----@return REC_Core.Server.Character[]
+---@return RecCore.Server.Character[]
 exports("getPlayers", function ()
 
-    ---@type REC_Core.Server.Character[]
+    ---@type RecCore.Server.Character[]
     local characters = {}
 
     for _, character in pairs(serverManagerInfo.characters) do
@@ -126,7 +126,7 @@ end)
 ---     the loaded character of a player, as a copy
 ---]]
 ---@param playerId integer
----@return REC_Core.Server.Character|nil
+---@return RecCore.Server.Character|nil
 exports("getPlayerData", function (playerId)
 
     if checkPlayerId(playerId) == false then
@@ -181,7 +181,7 @@ end)
 ---     every character of one identifier, from the DB
 ---]]
 ---@param license string
----@return REC_Core.Server.Character[]|nil
+---@return RecCore.Server.Character[]|nil
 exports("getCharactersByLicense", function (license)
 
     if checkString(license, "license") == false then
@@ -195,7 +195,7 @@ end)
 ---     a character from the DB, loaded or not
 ---]]
 ---@param citizenId string
----@return REC_Core.Server.Character|nil
+---@return RecCore.Server.Character|nil
 exports("getOfflineCharacter", function (citizenId)
 
     if checkString(citizenId, "citizenId") == false then
@@ -281,7 +281,7 @@ end)
 ---     Money
 ---]]
 
----@return table<string, REC_Core.Config.Account>
+---@return table<string, RecCore.Config.Account>
 exports("getAccounts", function ()
     return money:getAccounts()
 end)
@@ -385,18 +385,18 @@ end)
 ---     Jobs and gangs
 ---]]
 
----@return table<string, REC_Core.Shared.Groups.Label>
+---@return table<string, RecCore.Shared.Groups.Label>
 exports("getJobs", function ()
     return shGroups:getLabels(groupTypes.job)
 end)
 
----@return table<string, REC_Core.Shared.Groups.Label>
+---@return table<string, RecCore.Shared.Groups.Label>
 exports("getGangs", function ()
     return shGroups:getLabels(groupTypes.gang)
 end)
 
 ---@param playerId integer
----@return REC_Core.Shared.Character.Group|nil
+---@return RecCore.Shared.Character.Group|nil
 exports("getJob", function (playerId)
 
     if checkPlayerId(playerId) == false then
@@ -407,7 +407,7 @@ exports("getJob", function (playerId)
 end)
 
 ---@param playerId integer
----@return REC_Core.Shared.Character.Group|nil
+---@return RecCore.Shared.Character.Group|nil
 exports("getGang", function (playerId)
 
     if checkPlayerId(playerId) == false then
@@ -530,7 +530,7 @@ end)
 ---]]
 
 ---@param playerId integer
----@return REC_Core.Shared.Character.Charinfo|nil
+---@return RecCore.Shared.Character.Charinfo|nil
 exports("getCharinfo", function (playerId)
 
     if checkPlayerId(playerId) == false then
@@ -714,7 +714,7 @@ end)
 ---     Config
 ---]]
 
----@return REC_Core.Shared.Config
+---@return RecCore.Shared.Config
 exports("getConfig", function ()
     return functions:deepCopy(shCfg)
 end)

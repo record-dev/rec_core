@@ -1,34 +1,34 @@
 
----@type REC_Core.Shared.Config, REC_Core.Server.Config
-local shCfg, svCfg = require "@REC_Core.config.sh_config", require "@REC_Core.config.sv_config"
+---@type RecCore.Shared.Config, RecCore.Server.Config
+local shCfg, svCfg = require "@rec_core.config.sh_config", require "@rec_core.config.sv_config"
 
----@type REC_Core.Shared.Functions
-local functions = require "@REC_Core.shared.sh_functions"
+---@type RecCore.Shared.Functions
+local functions = require "@rec_core.shared.sh_functions"
 
----@type REC_Core.Shared.Events
-local events = require "@REC_Core.shared.sh_event"
+---@type RecCore.Shared.Events
+local events = require "@rec_core.shared.sh_event"
 
----@type REC_Core.Server.Utils
-local utils = require "@REC_Core.server.sv_utils"
+---@type RecCore.Server.Utils
+local utils = require "@rec_core.server.sv_utils"
 
----@type REC_Core.Server.Handler
-local handler = require "@REC_Core.handler.sv_handler"
+---@type RecCore.Server.Handler
+local handler = require "@rec_core.handler.sv_handler"
 
----@type REC_Core.Server.Repository
-local repository = require "@REC_Core.server.sv_repository"
+---@type RecCore.Server.Repository
+local repository = require "@rec_core.server.sv_repository"
 
----@type REC_Core.Server.Manager.ServerManager
-local serverManager = require "@REC_Core.server.manager.sv_serverManager"
+---@type RecCore.Server.Manager.ServerManager
+local serverManager = require "@rec_core.server.manager.sv_serverManager"
 
----@type REC_Core.Server.Modules.Players
-local players = require "@REC_Core.server.modules.sv_players"
+---@type RecCore.Server.Modules.Players
+local players = require "@rec_core.server.modules.sv_players"
 
 ---[[
 ---     Charinfo, metadata and the value store
 ---     charinfo and metadata are fields of the character row. The value store is
 ---     one row per (namespace, key) so a resource keeps its own values apart.
 ---]]
----@class REC_Core.Server.Modules.Data
+---@class RecCore.Server.Modules.Data
 local data = {}
 
 ---[[
@@ -47,7 +47,7 @@ end
 ---]]
 
 ---@param playerId integer
----@return REC_Core.Shared.Character.Charinfo|nil
+---@return RecCore.Shared.Character.Charinfo|nil
 function data:getCharinfo(playerId)
 
     local character = serverManager:getCharacterByPlayerId(playerId)
@@ -79,7 +79,7 @@ function data:setCharinfo(playerId, key, value)
 
     character:setCharinfo(key, value)
 
-    ---@type REC_Core.Server.Main.CharinfoChange.Payload
+    ---@type RecCore.Server.Main.CharinfoChange.Payload
     local payload = {
         citizenId = info.citizenId,
         key = key,
@@ -155,7 +155,7 @@ function data:setMetadata(playerId, key, value)
 
     character:setMetadata(key, value)
 
-    ---@type REC_Core.Server.Main.MetadataChange.Payload
+    ---@type RecCore.Server.Main.MetadataChange.Payload
     local payload = {
         citizenId = info.citizenId,
         key = key,
@@ -242,7 +242,7 @@ function data:setValue(playerId, namespace, dataKey, value, shouldDeferSave)
 
     character:setValue(namespace, dataKey, value)
 
-    ---@type REC_Core.Server.Main.ValueChange.Payload
+    ---@type RecCore.Server.Main.ValueChange.Payload
     local payload = {
         citizenId = info.citizenId,
         namespace = namespace,
@@ -253,7 +253,7 @@ function data:setValue(playerId, namespace, dataKey, value, shouldDeferSave)
 
     if isSyncable(namespace) == true then
 
-        ---@type REC_Core.Client.Main.UpdateValue.Payload
+        ---@type RecCore.Client.Main.UpdateValue.Payload
         local clientPayload = {
             namespace = namespace,
             dataKey = dataKey,

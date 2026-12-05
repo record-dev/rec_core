@@ -4,7 +4,7 @@
 ---     The key is the gang name, keep it lower case. Grades start at 0.
 ---     isBoss marks the grades a boss menu opens for.
 ---]]
----@type table<string, REC_Core.Config.Gang>
+---@type table<string, RecCore.Config.Gang>
 return {
 
     ["none"] = {

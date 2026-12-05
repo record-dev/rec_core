@@ -1,9 +1,9 @@
 
----@type REC_Core.Server.Utils
-local utils = require "@REC_Core.server.sv_utils"
+---@type RecCore.Server.Utils
+local utils = require "@rec_core.server.sv_utils"
 
----@type REC_Core.Server.Schema
-local schema = require "@REC_Core.server.sv_schema"
+---@type RecCore.Server.Schema
+local schema = require "@rec_core.server.sv_schema"
 local tables = schema.tables
 
 ---[[
@@ -24,7 +24,7 @@ local writableColumns = {
 ---     Everything that talks to the DB
 ---     Rows go in and out as plain tables, the JSON columns are decoded here.
 ---]]
----@class REC_Core.Server.Repository
+---@class RecCore.Server.Repository
 local repository = {}
 
 
@@ -114,10 +114,10 @@ end
 ---     DB row -> record with the JSON columns decoded
 ---]]
 ---@param row table
----@return REC_Core.Server.Repository.CharacterRecord
+---@return RecCore.Server.Repository.CharacterRecord
 function repository:toRecord(row)
 
-    ---@type REC_Core.Server.Repository.CharacterRecord
+    ---@type RecCore.Server.Repository.CharacterRecord
     return {
         citizenId = row.citizenId,
         license = row.license,
@@ -137,7 +137,7 @@ end
 ---     Every character of one license, ordered by slot
 ---]]
 ---@param license string
----@return REC_Core.Server.Repository.CharacterRecord[]|nil nil when the query failed
+---@return RecCore.Server.Repository.CharacterRecord[]|nil nil when the query failed
 function repository:getCharactersByLicense(license)
 
     local query = ("SELECT * FROM `%s` WHERE `license` = ? ORDER BY `slot` ASC"):format(tables.characters)
@@ -148,7 +148,7 @@ function repository:getCharactersByLicense(license)
         return nil
     end
 
-    ---@type REC_Core.Server.Repository.CharacterRecord[]
+    ---@type RecCore.Server.Repository.CharacterRecord[]
     local records = {}
 
     for _, row in ipairs(rows or {}) do
@@ -162,7 +162,7 @@ end
 ---     One character
 ---]]
 ---@param citizenId string
----@return REC_Core.Server.Repository.CharacterRecord|nil
+---@return RecCore.Server.Repository.CharacterRecord|nil
 function repository:getCharacter(citizenId)
 
     local query = ("SELECT * FROM `%s` WHERE `citizenId` = ? LIMIT 1"):format(tables.characters)
@@ -199,7 +199,7 @@ end
 ---     Insert a new character
 ---     position starts as NULL, the first save fills it in.
 ---]]
----@param record REC_Core.Server.Repository.CharacterRecord
+---@param record RecCore.Server.Repository.CharacterRecord
 ---@return boolean
 function repository:insertCharacter(record)
 
@@ -245,7 +245,7 @@ end
 ---]]
 ---@param citizenId string
 ---@param columns table<string, any>
----@return REC_Core.Server.Repository.Query|nil
+---@return RecCore.Server.Repository.Query|nil
 function repository:buildCharacterQuery(citizenId, columns)
 
     local encoded = self:encodeColumns(columns)
@@ -264,7 +264,7 @@ function repository:buildCharacterQuery(citizenId, columns)
 
     values[#values+1] = citizenId
 
-    ---@type REC_Core.Server.Repository.Query
+    ---@type RecCore.Server.Repository.Query
     return {
         query = ("UPDATE `%s` SET %s WHERE `citizenId` = ?"):format(tables.characters, table.concat(sets, ", ")),
         values = values,
@@ -300,7 +300,7 @@ end
 ---@return boolean
 function repository:deleteCharacter(citizenId)
 
-    ---@type REC_Core.Server.Repository.Query[]
+    ---@type RecCore.Server.Repository.Query[]
     local queries = {
         {
             query = ("DELETE FROM `%s` WHERE `citizenId` = ?"):format(tables.data),
@@ -371,12 +371,12 @@ end
 ---@param namespace string
 ---@param dataKey string
 ---@param value any
----@return REC_Core.Server.Repository.Query|nil nil when the value cannot be encoded
+---@return RecCore.Server.Repository.Query|nil nil when the value cannot be encoded
 function repository:buildDataQuery(citizenId, namespace, dataKey, value)
 
     if value == nil then
 
-        ---@type REC_Core.Server.Repository.Query
+        ---@type RecCore.Server.Repository.Query
         return {
             query = ("DELETE FROM `%s` WHERE `citizenId` = ? AND `namespace` = ? AND `dataKey` = ?"):format(tables.data),
             values = { citizenId, namespace, dataKey, },
@@ -389,7 +389,7 @@ function repository:buildDataQuery(citizenId, namespace, dataKey, value)
         return nil
     end
 
-    ---@type REC_Core.Server.Repository.Query
+    ---@type RecCore.Server.Repository.Query
     return {
         query = ("INSERT INTO `%s` (`citizenId`, `namespace`, `dataKey`, `value`) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE `value` = VALUES(`value`)"):format(tables.data),
         values = { citizenId, namespace, dataKey, encoded, },
@@ -429,7 +429,7 @@ end
 ---[[
 ---     Run queries as one transaction and wait for it
 ---]]
----@param queries REC_Core.Server.Repository.Query[]
+---@param queries RecCore.Server.Repository.Query[]
 ---@return boolean
 function repository:transaction(queries)
 
@@ -450,7 +450,7 @@ end
 ---     Run queries as one transaction without waiting
 ---     await never returns while the resource is stopping, so this is what the stop uses.
 ---]]
----@param queries REC_Core.Server.Repository.Query[]
+---@param queries RecCore.Server.Repository.Query[]
 function repository:fireTransaction(queries)
 
     if #queries == 0 then
@@ -462,19 +462,19 @@ end
 
 return repository
 
----@class REC_Core.Server.Repository.Query
+---@class RecCore.Server.Repository.Query
 ---@field query string
 ---@field values any[]
 
----@class REC_Core.Server.Repository.CharacterRecord
+---@class RecCore.Server.Repository.CharacterRecord
 ---@field citizenId string
 ---@field license string
 ---@field slot integer
----@field charinfo REC_Core.Shared.Character.Charinfo
----@field job REC_Core.Shared.Character.StoredGroup|nil
----@field gang REC_Core.Shared.Character.StoredGroup|nil
+---@field charinfo RecCore.Shared.Character.Charinfo
+---@field job RecCore.Shared.Character.StoredGroup|nil
+---@field gang RecCore.Shared.Character.StoredGroup|nil
 ---@field money table<string, integer>
 ---@field metadata table<string, any>
----@field position REC_Core.Shared.Position|nil
+---@field position RecCore.Shared.Position|nil
 ---@field lastLoggedOutAt? string|integer
 ---@field createdAt? string|integer

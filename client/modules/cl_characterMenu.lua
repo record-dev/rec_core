@@ -1,27 +1,27 @@
 
----@type REC_Core.Shared.Config
-local shCfg = require "@REC_Core.config.sh_config"
+---@type RecCore.Shared.Config
+local shCfg = require "@rec_core.config.sh_config"
 local nameCfg = shCfg.characters.name
 
----@type REC_Core.Shared.Enum
-local shEnums = require "@REC_Core.shared.sh_enum"
+---@type RecCore.Shared.Enum
+local shEnums = require "@rec_core.shared.sh_enum"
 local genders, errors = shEnums.genders, shEnums.errors
 
----@type REC_Core.Shared.Functions
-local functions = require "@REC_Core.shared.sh_functions"
+---@type RecCore.Shared.Functions
+local functions = require "@rec_core.shared.sh_functions"
 
----@type REC_Core.Shared.Events
-local events = require "@REC_Core.shared.sh_event"
+---@type RecCore.Shared.Events
+local events = require "@rec_core.shared.sh_event"
 local callbacks = events.server.callbacks
 
----@type REC_Core.Locales
-local locales = require ("@REC_Core.locales.".. shCfg.language)
+---@type RecCore.Locales
+local locales = require ("@rec_core.locales.".. shCfg.language)
 
----@type REC_Core.Client.Bridge
-local bridge = require "@REC_Core.client.cl_bridge"
+---@type RecCore.Client.Bridge
+local bridge = require "@rec_core.client.cl_bridge"
 
----@type REC_Core.Client.Utils
-local utils = require "@REC_Core.client.cl_utils"
+---@type RecCore.Client.Utils
+local utils = require "@rec_core.client.cl_utils"
 
 ---@type table<string, string>
 local menuIds = {
@@ -33,17 +33,17 @@ local menuIds = {
 ---     The character menu
 ---     Runs until a character is loaded on the server, nothing here spawns the ped.
 ---]]
----@class REC_Core.Client.Modules.CharacterMenu
+---@class RecCore.Client.Modules.CharacterMenu
 local characterMenu = {
 
-    ---@type REC_Core.Client.Modules.CharacterMenu.Info
+    ---@type RecCore.Client.Modules.CharacterMenu.Info
     info = {
         selection = nil,
         isRunning = false,
     },
 }
 
----@param character REC_Core.Server.Callbacks.GetCharacters.Character
+---@param character RecCore.Server.Callbacks.GetCharacters.Character
 ---@return string
 local function characterTitle(character)
     return ("%s %s"):format(character.charinfo.firstname, character.charinfo.lastname)
@@ -69,7 +69,7 @@ end
 ---[[
 ---     The list, retried until the server answers
 ---]]
----@return REC_Core.Server.Callbacks.GetCharacters.Return
+---@return RecCore.Server.Callbacks.GetCharacters.Return
 function characterMenu:fetch()
 
     while true do
@@ -153,7 +153,7 @@ function characterMenu:create()
         return
     end
 
-    ---@type REC_Core.Server.Callbacks.CreateCharacter.Input
+    ---@type RecCore.Server.Callbacks.CreateCharacter.Input
     local payload = {
         firstname = functions:trim(input[1]) or "",
         lastname = functions:trim(input[2]) or "",
@@ -187,7 +187,7 @@ end
 ---[[
 ---     Confirm and delete
 ---]]
----@param character REC_Core.Server.Callbacks.GetCharacters.Character
+---@param character RecCore.Server.Callbacks.GetCharacters.Character
 function characterMenu:delete(character)
 
     bridge:hideMenu()
@@ -227,11 +227,11 @@ end
 ---[[
 ---     Play / delete for one character
 ---]]
----@param character REC_Core.Server.Callbacks.GetCharacters.Character
+---@param character RecCore.Server.Callbacks.GetCharacters.Character
 ---@param allowDelete boolean
 function characterMenu:showCharacter(character, allowDelete)
 
-    ---@type REC_Core.Client.Bridge.MenuOption[]
+    ---@type RecCore.Client.Bridge.MenuOption[]
     local options = {
         {
             title = locales.menu.play,
@@ -277,7 +277,7 @@ function characterMenu:show()
 
     local result = self:fetch()
 
-    ---@type REC_Core.Client.Bridge.MenuOption[]
+    ---@type RecCore.Client.Bridge.MenuOption[]
     local options = {}
 
     for _, character in ipairs(result.characters) do
@@ -314,7 +314,7 @@ end
 ---[[
 ---     Block until a character is loaded on the server
 ---]]
----@return REC_Core.Server.Callbacks.SelectCharacter.Return
+---@return RecCore.Server.Callbacks.SelectCharacter.Return
 function characterMenu:run()
     local info = self.info
 
@@ -331,11 +331,11 @@ function characterMenu:run()
 
     bridge:hideMenu()
 
-    return info.selection --[[@as REC_Core.Server.Callbacks.SelectCharacter.Return]]
+    return info.selection --[[@as RecCore.Server.Callbacks.SelectCharacter.Return]]
 end
 
 return characterMenu
 
----@class REC_Core.Client.Modules.CharacterMenu.Info
----@field selection REC_Core.Server.Callbacks.SelectCharacter.Return|nil
+---@class RecCore.Client.Modules.CharacterMenu.Info
+---@field selection RecCore.Server.Callbacks.SelectCharacter.Return|nil
 ---@field isRunning boolean

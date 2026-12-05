@@ -5,7 +5,7 @@
 ---     payment is what one paycheck pays, isBoss marks the grades a boss menu opens for,
 ---     defaultDuty is the duty state a character gets when it is given the job.
 ---]]
----@type table<string, REC_Core.Config.Job>
+---@type table<string, RecCore.Config.Job>
 return {
 
     ["unemployed"] = {

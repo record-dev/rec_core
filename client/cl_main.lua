@@ -1,37 +1,37 @@
 
----@type REC_Core.Shared.Config
-local shCfg = require "@REC_Core.config.sh_config"
+---@type RecCore.Shared.Config
+local shCfg = require "@rec_core.config.sh_config"
 
----@type REC_Core.Shared.Enum
-local shEnums = require "@REC_Core.shared.sh_enum"
+---@type RecCore.Shared.Enum
+local shEnums = require "@rec_core.shared.sh_enum"
 local groupTypes, errors, unloadReasons = shEnums.groupTypes, shEnums.errors, shEnums.unloadReasons
 
----@type REC_Core.Shared.Functions
-local functions = require "@REC_Core.shared.sh_functions"
+---@type RecCore.Shared.Functions
+local functions = require "@rec_core.shared.sh_functions"
 
----@type REC_Core.Shared.Events
-local events = require "@REC_Core.shared.sh_event"
+---@type RecCore.Shared.Events
+local events = require "@rec_core.shared.sh_event"
 
----@type REC_Core.Shared.Groups
-local shGroups = require "@REC_Core.shared.sh_groups"
+---@type RecCore.Shared.Groups
+local shGroups = require "@rec_core.shared.sh_groups"
 
----@type REC_Core.Client.Bridge
-local bridge = require "@REC_Core.client.cl_bridge"
+---@type RecCore.Client.Bridge
+local bridge = require "@rec_core.client.cl_bridge"
 
----@type REC_Core.Client.Utils
-local utils = require "@REC_Core.client.cl_utils"
+---@type RecCore.Client.Utils
+local utils = require "@rec_core.client.cl_utils"
 
----@type REC_Core.Client.Handler
-local handler = require "@REC_Core.handler.cl_handler"
+---@type RecCore.Client.Handler
+local handler = require "@rec_core.handler.cl_handler"
 
----@type REC_Core.Client.Manager.SessionManager
-local sessionManager = require "@REC_Core.client.manager.cl_sessionManager"
+---@type RecCore.Client.Manager.SessionManager
+local sessionManager = require "@rec_core.client.manager.cl_sessionManager"
 
----@type REC_Core.Client.Modules.Spawn
-local spawn = require "@REC_Core.client.modules.cl_spawn"
+---@type RecCore.Client.Modules.Spawn
+local spawn = require "@rec_core.client.modules.cl_spawn"
 
----@type REC_Core.Client.Modules.CharacterMenu
-local characterMenu = require "@REC_Core.client.modules.cl_characterMenu"
+---@type RecCore.Client.Modules.CharacterMenu
+local characterMenu = require "@rec_core.client.modules.cl_characterMenu"
 
 ---[[
 ---     Initialization
@@ -52,7 +52,7 @@ local sessionManagerInfo = sessionManager.info
 ---[[
 ---     Take a character the server loaded for us
 ---]]
----@param character REC_Core.Shared.Character
+---@param character RecCore.Shared.Character
 ---@param data table<string, table<string, any>>|nil
 local function applyCharacter(character, data)
 
@@ -61,7 +61,7 @@ local function applyCharacter(character, data)
     -- extension point
     handler:onPlayerLoaded(character)
 
-    ---@type REC_Core.Client.Main.PlayerLoaded.Payload
+    ---@type RecCore.Client.Main.PlayerLoaded.Payload
     local payload = {
         character = functions:deepCopy(character),
     }
@@ -74,7 +74,7 @@ end
 ---[[
 ---     Ask the server until it answers
 ---]]
----@return REC_Core.Server.Callbacks.GetStatus.Return
+---@return RecCore.Server.Callbacks.GetStatus.Return
 local function waitForStatus()
 
     while true do
@@ -136,7 +136,7 @@ end
 ---[[
 ---     Drop the character on the client
 ---]]
----@param reason REC_Core.Shared.Enum.UnloadReasons
+---@param reason RecCore.Shared.Enum.UnloadReasons
 local function dropCharacter(reason)
 
     if sessionManagerInfo.isLoaded == false then
@@ -148,7 +148,7 @@ local function dropCharacter(reason)
     -- extension point
     handler:onPlayerUnloaded(reason)
 
-    ---@type REC_Core.Client.Main.PlayerUnloaded.Payload
+    ---@type RecCore.Client.Main.PlayerUnloaded.Payload
     local payload = {
         reason = reason,
     }
@@ -177,7 +177,7 @@ end)
 ---     Sync from the server
 ---]]
 
----@param payload REC_Core.Client.Main.SyncPlayerData.Payload
+---@param payload RecCore.Client.Main.SyncPlayerData.Payload
 RegisterNetEvent(events.client.syncPlayerData, function (payload)
 
     if type(payload) ~= "table" or type(payload.character) ~= "table" then
@@ -188,7 +188,7 @@ RegisterNetEvent(events.client.syncPlayerData, function (payload)
     applyCharacter(payload.character, payload.data)
 end)
 
----@param payload REC_Core.Server.Main.MoneyChange.Payload
+---@param payload RecCore.Server.Main.MoneyChange.Payload
 RegisterNetEvent(events.client.updateMoney, function (payload)
 
     local character = sessionManagerInfo.character
@@ -204,7 +204,7 @@ RegisterNetEvent(events.client.updateMoney, function (payload)
     TriggerEvent(events.client.onMoneyChange, payload)
 end)
 
----@param payload REC_Core.Server.Main.JobUpdate.Payload
+---@param payload RecCore.Server.Main.JobUpdate.Payload
 RegisterNetEvent(events.client.updateJob, function (payload)
 
     local character = sessionManagerInfo.character
@@ -220,7 +220,7 @@ RegisterNetEvent(events.client.updateJob, function (payload)
     TriggerEvent(events.client.onJobUpdate, payload)
 end)
 
----@param payload REC_Core.Server.Main.GangUpdate.Payload
+---@param payload RecCore.Server.Main.GangUpdate.Payload
 RegisterNetEvent(events.client.updateGang, function (payload)
 
     local character = sessionManagerInfo.character
@@ -236,7 +236,7 @@ RegisterNetEvent(events.client.updateGang, function (payload)
     TriggerEvent(events.client.onGangUpdate, payload)
 end)
 
----@param payload REC_Core.Server.Main.CharinfoChange.Payload
+---@param payload RecCore.Server.Main.CharinfoChange.Payload
 RegisterNetEvent(events.client.updateCharinfo, function (payload)
 
     local character = sessionManagerInfo.character
@@ -252,7 +252,7 @@ RegisterNetEvent(events.client.updateCharinfo, function (payload)
     TriggerEvent(events.client.onCharinfoChange, payload)
 end)
 
----@param payload REC_Core.Server.Main.MetadataChange.Payload
+---@param payload RecCore.Server.Main.MetadataChange.Payload
 RegisterNetEvent(events.client.updateMetadata, function (payload)
 
     local character = sessionManagerInfo.character
@@ -268,7 +268,7 @@ RegisterNetEvent(events.client.updateMetadata, function (payload)
     TriggerEvent(events.client.onMetadataChange, payload)
 end)
 
----@param payload REC_Core.Client.Main.UpdateValue.Payload
+---@param payload RecCore.Client.Main.UpdateValue.Payload
 RegisterNetEvent(events.client.updateValue, function (payload)
 
     if sessionManagerInfo.isLoaded == false or type(payload) ~= "table" or type(payload.namespace) ~= "string" or type(payload.dataKey) ~= "string" then
@@ -294,7 +294,7 @@ RegisterNetEvent(events.client.updateValue, function (payload)
     TriggerEvent(events.client.onValueChange, payload)
 end)
 
----@param payload REC_Core.Client.Main.Reset.Payload
+---@param payload RecCore.Client.Main.Reset.Payload
 RegisterNetEvent(events.client.reset, function (payload)
 
     local reason = type(payload) == "table" and payload.reason or unloadReasons.stop
@@ -307,7 +307,7 @@ RegisterNetEvent(events.client.reset, function (payload)
     end
 end)
 
----@param payload REC_Core.Client.Main.Notify.Payload
+---@param payload RecCore.Client.Main.Notify.Payload
 RegisterNetEvent(events.client.notify, function (payload)
 
     if type(payload) ~= "table" then
@@ -347,7 +347,7 @@ end)
 ---[[
 ---     our character, as a copy
 ---]]
----@return REC_Core.Shared.Character|nil
+---@return RecCore.Shared.Character|nil
 exports("getPlayerData", function ()
     return functions:deepCopy(sessionManagerInfo.character)
 end)
@@ -357,17 +357,17 @@ exports("getCitizenId", function ()
     return sessionManagerInfo.character?.citizenId
 end)
 
----@return REC_Core.Shared.Character.Charinfo|nil
+---@return RecCore.Shared.Character.Charinfo|nil
 exports("getCharinfo", function ()
     return functions:deepCopy(sessionManagerInfo.character?.charinfo)
 end)
 
----@return REC_Core.Shared.Character.Group|nil
+---@return RecCore.Shared.Character.Group|nil
 exports("getJob", function ()
     return functions:deepCopy(sessionManagerInfo.character?.job)
 end)
 
----@return REC_Core.Shared.Character.Group|nil
+---@return RecCore.Shared.Character.Group|nil
 exports("getGang", function ()
     return functions:deepCopy(sessionManagerInfo.character?.gang)
 end)

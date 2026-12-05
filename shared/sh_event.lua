@@ -1,11 +1,11 @@
 
----@type REC_Core.Shared.Functions
-local functions = require "@REC_Core.shared.sh_functions"
+---@type RecCore.Shared.Functions
+local functions = require "@rec_core.shared.sh_functions"
 
 ---@type string
 local prefix = GetCurrentResourceName()
 
----@class REC_Core.Shared.Events
+---@class RecCore.Shared.Events
 local events = {
 
     client = {

@@ -1,27 +1,27 @@
 
----@type REC_Core.Shared.Config
-local shCfg = require "@REC_Core.config.sh_config"
+---@type RecCore.Shared.Config
+local shCfg = require "@rec_core.config.sh_config"
 
----@type REC_Core.Shared.Enum
-local shEnums = require "@REC_Core.shared.sh_enum"
+---@type RecCore.Shared.Enum
+local shEnums = require "@rec_core.shared.sh_enum"
 local groupTypes = shEnums.groupTypes
 
----@type REC_Core.Shared.Functions
-local functions = require "@REC_Core.shared.sh_functions"
+---@type RecCore.Shared.Functions
+local functions = require "@rec_core.shared.sh_functions"
 
----@type table<string, REC_Core.Config.Job>, table<string, REC_Core.Config.Gang>
-local jobs, gangs = require "@REC_Core.config.sh_jobs", require "@REC_Core.config.sh_gangs"
+---@type table<string, RecCore.Config.Job>, table<string, RecCore.Config.Gang>
+local jobs, gangs = require "@rec_core.config.sh_jobs", require "@rec_core.config.sh_gangs"
 
 ---[[
 ---     Job and gang definitions
 ---     Reads config/sh_jobs.lua and config/sh_gangs.lua and turns a stored
 ---     { name, grade } into the snapshot other resources read.
 ---]]
----@class REC_Core.Shared.Groups
+---@class RecCore.Shared.Groups
 local groups = {}
 
----@param groupType REC_Core.Shared.Enum.GroupTypes
----@return table<string, REC_Core.Config.Group>
+---@param groupType RecCore.Shared.Enum.GroupTypes
+---@return table<string, RecCore.Config.Group>
 function groups:getDefinitions(groupType)
 
     if groupType == groupTypes.gang then
@@ -31,7 +31,7 @@ function groups:getDefinitions(groupType)
     return jobs
 end
 
----@param groupType REC_Core.Shared.Enum.GroupTypes
+---@param groupType RecCore.Shared.Enum.GroupTypes
 ---@return string
 function groups:getDefaultName(groupType)
 
@@ -42,9 +42,9 @@ function groups:getDefaultName(groupType)
     return shCfg.groups.defaultJob
 end
 
----@param groupType REC_Core.Shared.Enum.GroupTypes
+---@param groupType RecCore.Shared.Enum.GroupTypes
 ---@param name any
----@return REC_Core.Config.Group|nil
+---@return RecCore.Config.Group|nil
 function groups:get(groupType, name)
 
     if type(name) ~= "string" then
@@ -57,11 +57,11 @@ end
 ---[[
 ---     Build the snapshot other resources read
 ---]]
----@param groupType REC_Core.Shared.Enum.GroupTypes
+---@param groupType RecCore.Shared.Enum.GroupTypes
 ---@param name any
 ---@param grade any
 ---@param onDuty? boolean job only, nil takes the job's defaultDuty
----@return REC_Core.Shared.Character.Group|nil nil when the name or the grade is unknown
+---@return RecCore.Shared.Character.Group|nil nil when the name or the grade is unknown
 function groups:resolve(groupType, name, grade, onDuty)
 
     local definition = self:get(groupType, name)
@@ -87,7 +87,7 @@ function groups:resolve(groupType, name, grade, onDuty)
         return nil
     end
 
-    ---@type REC_Core.Shared.Character.Group
+    ---@type RecCore.Shared.Character.Group
     local group = {
         name = name,
         label = definition.label,
@@ -116,9 +116,9 @@ end
 ---     Resolve what the DB stored
 ---     Falls back to the default group when the stored one is no longer in the config.
 ---]]
----@param groupType REC_Core.Shared.Enum.GroupTypes
----@param stored REC_Core.Shared.Character.StoredGroup|nil
----@return REC_Core.Shared.Character.Group
+---@param groupType RecCore.Shared.Enum.GroupTypes
+---@param stored RecCore.Shared.Character.StoredGroup|nil
+---@return RecCore.Shared.Character.Group
 function groups:resolveStored(groupType, stored)
 
     if type(stored) == "table" then
@@ -129,17 +129,17 @@ function groups:resolveStored(groupType, stored)
     end
 
     -- validate() made sure the default resolves
-    return self:resolve(groupType, self:getDefaultName(groupType), 0) --[[@as REC_Core.Shared.Character.Group]]
+    return self:resolve(groupType, self:getDefaultName(groupType), 0) --[[@as RecCore.Shared.Character.Group]]
 end
 
 ---[[
 ---     What goes into the DB
 ---]]
----@param group REC_Core.Shared.Character.Group
----@return REC_Core.Shared.Character.StoredGroup
+---@param group RecCore.Shared.Character.Group
+---@return RecCore.Shared.Character.StoredGroup
 function groups:toStored(group)
 
-    ---@type REC_Core.Shared.Character.StoredGroup
+    ---@type RecCore.Shared.Character.StoredGroup
     return {
         name = group.name,
         grade = group.grade.level,
@@ -150,7 +150,7 @@ end
 ---[[
 ---     Whether a group satisfies a job check
 ---]]
----@param group REC_Core.Shared.Character.Group
+---@param group RecCore.Shared.Character.Group
 ---@param names string|string[]
 ---@param grades? table<integer, true>|integer[] set or list of allowed grade levels, nil allows all
 ---@param onDutyOnly? boolean
@@ -214,11 +214,11 @@ end
 ---[[
 ---     Labels of every group, for menus and other resources
 ---]]
----@param groupType REC_Core.Shared.Enum.GroupTypes
----@return table<string, REC_Core.Shared.Groups.Label>
+---@param groupType RecCore.Shared.Enum.GroupTypes
+---@return table<string, RecCore.Shared.Groups.Label>
 function groups:getLabels(groupType)
 
-    ---@type table<string, REC_Core.Shared.Groups.Label>
+    ---@type table<string, RecCore.Shared.Groups.Label>
     local labels = {}
 
     for name, definition in pairs(self:getDefinitions(groupType)) do
@@ -280,7 +280,7 @@ end
 
 return groups
 
----@class REC_Core.Shared.Groups.Label
+---@class RecCore.Shared.Groups.Label
 ---@field label string
 ---@field type? string
----@field grades table<integer, REC_Core.Config.Group.Grade>
+---@field grades table<integer, RecCore.Config.Group.Grade>
